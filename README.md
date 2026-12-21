@@ -1,43 +1,87 @@
-# WisdomLib
+<p align="center"><img src="./icon.png" width="88" alt="WisdomLib"></p>
 
-**你的智能素材库**　将照片、文档、网页和 AI 会话放回自己的文件体系。按内容查找，通过中转站把原件关联到项目。
+# WisdomLib · 把素材和创作过程放在一起
 
-[产品主页](https://xiaomamua.github.io/wisdom-lib/) · [GitHub 发行版](https://github.com/xiaomamua/wisdom-lib/releases/tag/v0.17.0) · [Gitee 发行版](https://gitee.com/muama/wisdom-lib/releases/tag/v0.17.0)
+只记得照片里的湖面，或是文稿中的一句话？在 WisdomLib 输入这些线索，就能查找相关照片、文档、网页和 AI 对话。选好素材，直接关联到手头的项目。
 
-## 下载 v0.17.0
+**默认本机保存，日常整理和本地搜索无需将素材上传到云端。**
 
-平台 | 完整安装包 | 大小
---- | --- | ---
-macOS · Apple 芯片 | [下载 ZIP](https://github.com/xiaomamua/wisdom-lib/releases/download/v0.17.0/WisdomLib-macOS-arm64.zip) | 190.4 MiB
-Windows · x64 | [下载 EXE](https://github.com/xiaomamua/wisdom-lib/releases/download/v0.17.0/WisdomLib-Setup-Windows-x64.exe) | 179.7 MiB
-Android · ARM64 | [下载 APK](https://github.com/xiaomamua/wisdom-lib/releases/download/v0.17.0/WisdomLib-Android-arm64.apk) | 209.9 MiB
+产品主页　[https://xiaomamua.github.io/wisdom-lib/](https://xiaomamua.github.io/wisdom-lib/)
 
-首次安装可下载上方 GitHub 整包，或查看 [Gitee 下载说明](https://gitee.com/muama/wisdom-lib/releases/tag/v0.17.0)。在应用中打开「使用教程 → 关于与更新」可检测与下载新版本，支持选择更新来源。
+[图文使用手册](./GUIDE.md) · [在线阅读](https://xiaomamua.github.io/wisdom-lib/guide.html) · [GitHub 全部版本](https://github.com/xiaomamua/wisdom-lib/releases) · [Gitee 发行页](https://gitee.com/muama/wisdom-lib/releases/tag/v0.17.1)
 
-macOS 包为本机签名，暂未公证。Windows 安装程序尚无发布者签名。Android 使用独立稳定版签名，请在保留旧版的情况下先导出资料。iPhone 暂未公开分发。
+## 下载 v0.17.1
 
-![素材库浏览](./library.jpg)
+| 平台 | GitHub 完整安装包 | 大小 | Gitee 下载 |
+| --- | --- | --- | --- |
+| macOS · Apple 芯片 | [下载 ZIP](https://github.com/xiaomamua/wisdom-lib/releases/download/v0.17.1/WisdomLib-macOS-arm64.zip) | 190.8 MiB | 请使用 GitHub 整包 |
+| Windows · x64 | [下载 EXE](https://github.com/xiaomamua/wisdom-lib/releases/download/v0.17.1/WisdomLib-Setup-Windows-x64.exe) | 179.8 MiB | 请使用 GitHub 整包 |
+| Android · ARM64 | [下载 APK](https://github.com/xiaomamua/wisdom-lib/releases/download/v0.17.1/WisdomLib-Android-arm64.apk) | 210.0 MiB | 请使用 GitHub 整包 |
 
-## 快速开始
+**首次安装**建议直接下载 GitHub 整包。Windows 可在安装向导点「浏览」选择位置，升级默认沿用上次目录。macOS 需使用 Apple 芯片。Android 稳定版与旧试用版各自保存数据，先导出旧版资料。iPhone 暂未开放下载。
 
-1. 点「归集」添加自己的照片或文档，确认保存位置。浏览器扩展可以从电脑端的「归集」中安装。
-2. 等待本机完成索引。试试按「水」搜索湖面和海浪，也能用文件名、标签或正文查找。
-3. 多选素材加入中转站，再关联到项目。多个项目可以共用原件。
-4. 电脑按 F1，手机点「归集 → 使用教程」，可搜索详细步骤。
+本版请先从 GitHub 下载完整安装包，Gitee 发行页提供版本说明。
 
-![按画面搜索](./search.jpg)
+[安装与升级](https://xiaomamua.github.io/wisdom-lib/guide.html#install) · [下载 SHA256SUMS](https://github.com/xiaomamua/wisdom-lib/releases/download/v0.17.1/SHA256SUMS) · [本版发行说明](https://github.com/xiaomamua/wisdom-lib/releases/tag/v0.17.1)
 
-![项目中的原件和会话](./project.jpg)
+> 安装前请备份重要资料，并核对来源和完整文件的 SHA-256。macOS 包为本机签名，尚未经过 Apple 公证。Windows 安装程序尚无发布者签名。
 
-![内置使用教程](./guide.jpg)
+![WisdomLib 桌面素材库，按文件夹浏览照片、星标和标签](./library.jpg)
 
-<img src="./mobile.jpg" width="285" alt="移动端素材库">
+## 数据安全与跨设备传输
+
+| 你想怎么使用 | 数据去哪里 |
+| --- | --- |
+| 只在本机整理 | 选择普通本地目录。浏览、标星、建索引和本地搜索都在设备上完成。WisdomLib 不会自动把素材和对话上传到云端。 |
+| 在同一 Wi-Fi 下传给另一台设备 | 两端打开「局域网直传」。选中附近的手机或电脑，核对配对信息，再由对方确认接收。文件或文件夹直接传到对方设备，不经网盘中转。 |
+| 用自己的网盘同步 | 在「云盘同步」里手动上传到自己的 WebDAV 网盘或 NAS，另一端核对清单后下载原件。也能使用个人云盘的同步文件夹，云盘客户端可能按其设置自动上传。 |
+| 请智能体帮忙 | 先核对任务预览、接收方和发送范围。模型 API 和已安装的第三方智能体都可能把选中的内容发往服务商。 |
+
+自动归集按来源开启，可随时暂停。检查更新会访问 GitHub 或 Gitee，无需上传个人素材。请为重要资料另存备份。[数据安全说明](https://xiaomamua.github.io/wisdom-lib/guide.html#privacy) · [直传和同步步骤](https://xiaomamua.github.io/wisdom-lib/guide.html#transfer)
+
+![局域网直传时，电脑端和手机端配对成功后的操作界面](./nearby.jpg)
+
+## 从第一张照片开始
+
+1. **归集文件。** 直接进入素材库，点「归集」添加照片和文稿，或从电脑浏览器扩展收下网页和 AI 会话。
+2. **用内容找图。** 等本机建立索引后，试着搜「水」，找出湖面、海滩和海浪。也能用参考图、原文、文件名或 #标签查找。
+3. **把选中的内容加入项目。** 跨文件夹多选，放入「中转站」再关联原件。不同项目可以共用同一文件，移除关联后仍保留原件。
+
+![在项目中搜索「水」，找到不同文件夹里的湖面与海浪](./search.jpg)
+
+## 把资料用于创作
+
+| 功能 | 用法 |
+| --- | --- |
+| [时间线与智能合集](https://xiaomamua.github.io/wisdom-lib/guide.html#organize) | 按年、月、日回看拍摄记录。把经常使用的筛选条件存成合集，自动收拢符合条件的新素材。 |
+| [深度搜索](https://xiaomamua.github.io/wisdom-lib/guide.html#search) | 从画面、文稿和跨项目对话里找线索，点结果回到原文件或讨论。 |
+| [网页与 AI 会话](https://xiaomamua.github.io/wisdom-lib/guide.html#capture) | 在电脑端的「归集 → 浏览器扩展」安装扩展，收藏网页与对话，或从本机查看已支持的智能体会话。 |
+| [中转站与项目工作台](https://xiaomamua.github.io/wisdom-lib/guide.html#project) | 让照片、参考链接、文案和相关会话并排出现，按故事和流程安排工作，再把项目交接给协作者。 |
+| [智能体接入](https://xiaomamua.github.io/wisdom-lib/guide.html#agents) | 使用已登录的本地命令行工具，或为内置智能体配置模型供应商。预览任务后交给选中的智能体整理，或换一个智能体接着聊。 |
+
+![先在中转站核对两份选中的文件](./tray.jpg)
+
+![山野影像项目里的候选封面和拍摄清单](./project.jpg)
+
+## 常见问题
+
+**Windows 已经装了智能体，为什么不能选择？**
+
+打开「智能体与供应商 → 本地智能体」，点「重新检测」。自定义安装可点文件夹图标指定安装位置或命令目录。仅显示「已安装桌面版」时，还需要可调用的内置命令或独立命令行工具。ChatGPT 与 Codex、WorkBuddy 与 CodeBuddy 的可用性取决于本机安装内容。详见[接入步骤](https://xiaomamua.github.io/wisdom-lib/guide.html#agents)。
+
+**怎么查教程、检查新版？**
+
+电脑按 **F1**，手机点「归集 → 使用教程」。搜索一个操作即可查看步骤。在「关于与更新」检查版本，可选自动、GitHub 或 Gitee。启动检查默认关闭。
+
+![应用内的使用教程](./guide.jpg)
+
+<img src="./mobile.jpg" width="300" alt="手机端浏览原件、照片和文稿">
 
 ## 本版更新
 
-- 在「使用教程」中按任务查找步骤，电脑端按 F1 即可打开。常用操作可以从教程直接进入。
-- 新建素材库从空白开始。移除示例库入口、演示启动参数和随安装包分发的样片。
-- 在「关于与更新」中检查 GitHub 和 Gitee 上的稳定版。可选每天启动时检查，下载前后分别核验版本信息与安装包。
-- Android 公开版使用独立应用标识与正式签名。旧试用版可同时保留，请在确认资料已备份前保留原应用。
+- Windows 改用无边框窗口，支持拖动、双击最大化、边缘缩放和自定义窗口按钮。
+- Windows 安装时可选择目录，升级默认沿用上次的安装位置。
+- 改进 Windows 对商店应用、自定义安装目录和 npm 命令的识别。区分已安装的桌面应用和可直接调用的智能体。
+- 启用全新的折页 W 图标，统一应用和浏览器扩展标识。使用教程新增在线图文手册，介绍本机存储、局域网直传和个人网盘同步。
 
-本仓库仅提供安装包、更新信息、使用说明和展示页面。截图来自隔离测试库，样片来自 [Unsplash](https://unsplash.com/license)。应用不会写入示例素材。
+本仓库提供应用下载、说明、签名更新信息和静态页面。发行标签归档只包含发布说明与校验值。截图来自隔离测试库，照片使用 [Unsplash 样片](https://unsplash.com/license)。应用首次打开不会写入演示数据。
