@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="WisdomLib 将照片、文档、网页与 AI 对话放进自己的文件夹。按画面和语义查找，用中转站整理项目。下载 macOS、Windows、Android 版。">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>WisdomLib · 智能素材库</title>
+<link rel="icon" href="./icon.png">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152139;--blue:#2d54dd;--muted:#53617b;--line:#dfe5f0;--soft:#f3f6fb;--width:1160px}
+body{margin:0;color:var(--ink);background:#fff;font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.23;letter-spacing:-.03em}img{display:block;max-width:100%;height:auto}a{color:var(--blue);text-underline-offset:4px;text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible,input:focus-visible+label{outline:3px solid #4973fc;outline-offset:4px;border-radius:7px}
+.wrap{max-width:var(--width);width:90%;margin-inline:auto}header{border-bottom:1px solid #e6eaf280;background:#ffffffea}
+nav,.brand,.actions,.links,footer,.version,.file{display:flex;align-items:center}
+nav,footer,.file{justify-content:space-between}nav{min-height:76px}
+.brand,.brand:hover{gap:10px;font-size:21px;letter-spacing:-.65px;font-weight:690;color:var(--ink);text-decoration:none}
+.brand img{width:32px;border-radius:9px}
+.links{gap:32px;font-size:14px;font-weight:500}.links a{color:var(--muted)}.links a:hover{color:var(--blue);text-decoration:none}
+.btn,.links .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 20px;height:48px;border-radius:13px;color:white;background:linear-gradient(115deg,#446ff4,#2950d7);font-weight:600;box-shadow:0 6px 16px #2c55df22,inset 0 1px #ffffff30;transition:transform .18s,box-shadow .18s}
+.links .btn{height:36px;border-radius:10px;padding:0 16px}
+.btn:hover,.links .btn:hover{text-decoration:none;color:white;box-shadow:0 8px 24px #2c55df36;transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}svg{width:1.2em;height:1.2em;flex-shrink:0;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hero{isolation:isolate;position:relative;overflow:hidden;background:radial-gradient(ellipse 53% 64% at 94% 15%,#dce8ff,transparent),radial-gradient(ellipse 59% 76% at 65% 88%,#e5ecff,transparent),linear-gradient(120deg,#fcfdff,#f4f8ff);border-bottom:1px solid #edf0f6}
+.hero:before{content:"";position:absolute;inset:0 0 0 50%;background:radial-gradient(#4566be26 1px,transparent 1.2px) center/21px 21px;mask-image:linear-gradient(to left,#000,transparent);z-index:-1}
+.intro{display:grid;grid-template-columns:39% 61%;align-items:center;padding-block:clamp(72px,8vw,124px) clamp(85px,9vw,144px)}
+.version{gap:10px;font-size:13px;font-weight:600;letter-spacing:.02em;color:#395cbc;margin-bottom:24px}
+.version b{font:600 13px/1.6 ui-monospace,monospace;background:#e6edff;padding:2px 8px;border-radius:7px}
+h1{font-size:clamp(40px,4.6vw,64px);font-weight:720;line-height:1.2;letter-spacing:-.055em}
+h1 span{color:var(--blue)}
+.intro p{text-wrap:pretty;max-width:376px;width:91%;margin-top:24px;color:var(--muted);font-size:clamp(16px,1.3vw,18px);line-height:1.85}
+.actions{gap:22px;margin-top:34px;flex-wrap:wrap}.actions>a:not(.btn){color:#374e7f;font-size:15px}
+.platforms{margin-top:19px;color:#586784;font-size:13px;letter-spacing:.01em}
+.product{position:relative;margin:0 4.5% 0 0;box-shadow:0 30px 60px -26px #21478355,0 3px 11px #4269c214;border-radius:15px;background:#fff}
+.product>a>img{border-radius:15px;border:1px solid #b1c0de80}
+.phone{position:absolute;width:21.6%;bottom:-8%;right:-5%;padding:5px;border-radius:17%/8%;background:#17233c;box-shadow:0 20px 44px -10px #10295455,inset 0 0 0 2px #62718b;pointer-events:none}
+.phone img{border-radius:14%/6.75%}
+.section{padding-block:90px}.kicker{font-size:14px;font-weight:600;color:var(--blue);margin-bottom:12px;letter-spacing:.06em}
+h2{font-size:clamp(30px,3.2vw,44px);font-weight:680}h3{font-size:21px}
+.detail{color:var(--muted);max-width:510px;margin-top:17px}
+.tour{display:grid;grid-template-columns:32% 61%;column-gap:7%;row-gap:12px;align-content:center}
+.tour>.heading{align-self:end;margin-bottom:22px}
+.tour>input{position:absolute;opacity:0;width:1px;height:1px}
+.tour label{padding:16px 20px;display:block;cursor:pointer;border-radius:16px;line-height:1.55;border:1px solid transparent;transition:background-color .16s,border-color .16s}
+.tour label:hover{background:#f7f9fc}.tour b{display:block;letter-spacing:-.01em;font-size:17px}
+.tour b span{font:500 14px/1 ui-monospace,monospace;margin-right:12px;color:#5b6c89}
+.tour label small{display:block;color:var(--muted);font-size:14px;margin:6px 0 0 29px}
+.tour input:checked+label{color:#204bcc;background:#eff4ff;border-color:#dfe9ff}
+.tour input:checked+label b span{color:var(--blue)}
+.tour figure{grid-area:1/2/5/3;align-self:center;display:none}
+.tour figure img{border:1px solid #d3daea;border-radius:16px;box-shadow:0 14px 40px -14px #26407333}
+#search:checked~.search,#project:checked~.project,#guide:checked~.guide{display:block}
+figcaption{color:#64728c;font-size:13px;text-align:center;padding-top:15px}
+.download{background:var(--soft)}
+.download .wrap{display:grid;grid-template-columns:42% 51%;gap:7%;align-items:center}
+.files{background:white;border-radius:20px;border:1px solid var(--line);padding:0 23px;box-shadow:0 8px 30px -12px #20478613}
+.file{padding:21px 0;gap:14px;color:var(--ink)}.file+.file{border-top:1px solid #e6ebf3}
+.file span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.file strong{font-size:18px}.file svg{margin-left:auto;width:23px;height:23px;color:#3457c9}
+.file:hover{color:var(--blue);text-decoration:none}.facts{font-size:14px;margin-top:20px;color:var(--muted)}
+.mirrors{display:flex;gap:20px;font-size:15px;margin-top:20px;flex-wrap:wrap}
+footer{padding:26px 0;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.hidden{position:absolute;width:0;height:0;overflow:hidden}
+@media(max-width:940px){
+.intro{grid-template-columns:43% 57%}.actions{gap:14px}.actions .btn{font-size:15px;padding:0 15px}
+.tour{grid-template-columns:38% 58%;column-gap:4%}.tour label{padding:12px 14px}.links{gap:20px}
+}
+@media(max-width:760px){
+.wrap{width:89%;max-width:590px}nav{min-height:64px}.brand{font-size:19px;gap:7px}.brand img{width:28px}.links{gap:15px}.links a:nth-child(2),.links a:nth-child(3){display:none}
+.intro,.download .wrap{display:block}.intro{padding-block:53px 70px;text-align:center}.version,.actions{justify-content:center}.version{margin-bottom:17px}
+h1{font-size:clamp(41px,10.7vw,56px)}.intro p{margin:17px auto 0;width:100%}.actions{margin-top:22px;gap:23px}.platforms{margin-top:13px}
+.product{margin:42px 5% 0 0}.product,.product>a>img{border-radius:10px}.phone{padding:3px}
+.section{padding-block:57px}.tour{grid-template-columns:repeat(3,1fr);gap:6px}.tour>.heading{grid-column:1/-1;margin-bottom:17px}.tour figure{grid-area:3/1/4/4;margin-top:12px}
+.tour label{text-align:center;padding:9px 0;border-radius:11px;background:#f7f9fc}.tour b{font-size:14px}.tour b span,.tour label small{display:none}
+.tour figure img{border-radius:9px}.files{margin-top:26px;padding:0 16px}.file{padding:16px 0}.file span{font-size:13px}
+.facts{font-size:13px}.detail{font-size:15px}footer{padding:20px 0}
+}
+@media(max-width:370px){.links>a:first-child{display:none}.actions{gap:15px}h1{font-size:36px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg class="hidden" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol></svg>
+<header><nav class="wrap" aria-label="主导航">
+<a class="brand" href="./"><img alt="" src="./icon.png" width="32" height="32">WisdomLib</a>
+<div class="links"><a href="#tour">使用教程</a><a href="https://github.com/xiaomamua/wisdom-lib/releases">GitHub</a><a href="https://gitee.com/muama/wisdom-lib/releases">Gitee</a><a class="btn" href="#download">下载应用</a></div>
+</nav></header>
+<main>
+<section class="hero"><div class="wrap intro">
+<div><a class="version" href="https://github.com/xiaomamua/wisdom-lib/releases/tag/v0.17.0"><b>v0.17.0</b> 查看本版更新 ↗</a>
+<h1>按内容找回，<br><span>按项目整理。</span></h1>
+<p>把照片、文档、网页和 AI 对话收进自己的文件夹。想不起文件名，就描述那张图。</p>
+<div class="actions"><a class="btn" href="#download"><svg aria-hidden="true"><use href="#arrow"/></svg>下载 WisdomLib</a><a href="#tour">看看怎么用 ↓</a></div>
+<div class="platforms">macOS &nbsp; · &nbsp; Windows &nbsp; · &nbsp; Android</div>
+</div>
+<figure class="product"><a href="./library.jpg"><img width="1960" height="1290" src="./library.jpg" alt="桌面素材库中的山湖、海岸与建筑照片，右侧显示文件信息"></a><div class="phone"><img width="780" height="1688" src="./mobile.jpg" alt="手机端文件夹与图片预览"></div></figure>
+</div></section>
+<section class="section wrap tour" id="tour" aria-label="使用教程">
+<div class="heading"><div class="kicker">快速上手</div><h2>从一张照片开始</h2><p class="detail">点右上角「归集」，选几张照片加入素材库。等本机完成索引，就能按画面搜索。</p></div>
+<input type="radio" name="tour" id="search" checked><label for="search"><b><span>01</span>按内容搜索</b><small>试试搜「水」，看看湖面、海浪和日落倒影。</small></label>
+<input type="radio" name="tour" id="project"><label for="project"><b><span>02</span>关联到项目</b><small>多选素材放入中转站，再关联原件，让多个项目共用一份文件。</small></label>
+<input type="radio" name="tour" id="guide"><label for="guide"><b><span>03</span>打开教程</b><small>电脑按 F1，手机点「归集 → 使用教程」。搜索一个操作，就能看到步骤。</small></label>
+<figure class="search"><a href="./search.jpg"><img width="1960" height="1290" loading="lazy" src="./search.jpg" alt="在项目内搜索水，找到不同文件夹里的湖面与海浪"></a><figcaption>搜索「水」，找到湖面与海浪。点图查看大图。</figcaption></figure>
+<figure class="project"><a href="./project.jpg"><img width="1960" height="1290" loading="lazy" src="./project.jpg" alt="山野影像企划项目中的素材与会话"></a><figcaption>多选照片加入中转站，再将原件关联到项目。</figcaption></figure>
+<figure class="guide"><a href="./guide.jpg"><img width="1960" height="1290" loading="lazy" src="./guide.jpg" alt="在应用内搜索教程，按步骤添加素材"></a><figcaption>电脑按 F1，手机点「归集 → 使用教程」。</figcaption></figure>
+</section>
+<section class="section download" id="download"><div class="wrap">
+<div><div class="kicker">稳定版 · v0.17.0</div><h2>选择你的设备</h2>
+<p class="detail">首次安装可下载 GitHub 整包。已安装新版客户端，可在「使用教程 → 关于与更新」选择 Gitee 或 GitHub，验证下载后手动安装。</p>
+<div class="mirrors"><a href="https://gitee.com/muama/wisdom-lib/releases/tag/v0.17.0">Gitee 下载说明 ↗</a><a href="https://github.com/xiaomamua/wisdom-lib/releases/tag/v0.17.0">版本说明与校验值 ↗</a></div>
+</div><div>
+<div class="files"><a class="file" href="https://github.com/xiaomamua/wisdom-lib/releases/download/v0.17.0/WisdomLib-macOS-arm64.zip"><div><strong>macOS</strong><span>Apple 芯片 &nbsp;·&nbsp; ZIP &nbsp;·&nbsp; 190.4 MiB</span></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<a class="file" href="https://github.com/xiaomamua/wisdom-lib/releases/download/v0.17.0/WisdomLib-Setup-Windows-x64.exe"><div><strong>Windows</strong><span>x64 &nbsp;·&nbsp; EXE &nbsp;·&nbsp; 179.7 MiB</span></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<a class="file" href="https://github.com/xiaomamua/wisdom-lib/releases/download/v0.17.0/WisdomLib-Android-arm64.apk"><div><strong>Android</strong><span>ARM64 &nbsp;·&nbsp; APK &nbsp;·&nbsp; 209.9 MiB</span></div><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<p class="facts">macOS 包为本机签名，尚未公证。Windows 安装程序尚无发布者签名。Android 稳定版与旧试用版可同时保留，旧版资料请先导出。iPhone 暂未开放下载。</p>
+</div></div></section>
+</main>
+<footer class="wrap"><span>WisdomLib · 本地优先的智能素材库</span><span>截图使用 <a href="https://unsplash.com/license">Unsplash</a> 样片，首次使用从空白库开始。</span></footer>
+</body>
+</html>
