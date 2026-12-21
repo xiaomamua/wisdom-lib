@@ -20,6 +20,8 @@
 
 **首次安装**建议直接下载 GitHub 整包。Windows 可在安装向导点「浏览」选择位置，升级默认沿用上次目录。macOS 需使用 Apple 芯片。Android 稳定版与旧试用版各自保存数据，先导出旧版资料。iPhone 暂未开放下载。
 
+**Android 升级**时如果旧版提示保存失败，可用浏览器[下载完整 APK](https://github.com/xiaomamua/wisdom-lib/releases/download/v0.17.1/WisdomLib-Android-arm64.apk)。先备份资料，核对校验值后直接覆盖安装，无需卸载原稳定版。
+
 **使用 Gitee** 时，已安装的客户端可从「使用教程 → 关于与更新」选择 Gitee，自动合并并核验文件。手动下载需取同一行的所有分卷，按[分卷合并说明](https://gitee.com/muama/wisdom-lib/releases/tag/v0.17.1)操作，勿直接运行单个分卷。
 
 [安装与升级](https://xiaomamua.github.io/wisdom-lib/guide.html#install) · [下载 SHA256SUMS](https://github.com/xiaomamua/wisdom-lib/releases/download/v0.17.1/SHA256SUMS) · [本版发行说明](https://github.com/xiaomamua/wisdom-lib/releases/tag/v0.17.1)

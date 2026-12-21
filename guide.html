@@ -38,7 +38,7 @@ section+section{margin-top:42px;padding-top:42px;border-top:1px solid var(--line
 ol{padding:0;list-style:none;counter-reset:step}li{counter-increment:step;position:relative;padding-left:41px;margin-bottom:23px}
 li:before{content:counter(step);position:absolute;left:0;top:1px;width:27px;line-height:27px;text-align:center;background:#edf2ff;color:var(--blue);font-size:14px;font-weight:650;border-radius:50%}
 b{font-size:17px;font-weight:650}li p{color:#414f68;margin-top:2px}
-aside{font-size:15px;padding:15px 18px;background:var(--soft);border-radius:10px;color:#414f68}
+[role="note"]{font-size:15px;padding:15px 18px;background:var(--soft);border-radius:10px;color:#414f68}
 figure{margin:29px 0 0}figure img{border-radius:11px;box-shadow:0 8px 25px #172c550d,0 0 0 1px #172c5519}
 figcaption,.up,footer{font-size:14px}figcaption{margin-top:11px;text-align:center;color:var(--muted)}.up{display:inline-block;margin-top:22px}
 footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted);flex-wrap:wrap;gap:12px}
@@ -78,10 +78,10 @@ section+section{margin-top:30px;padding-top:30px}h2{margin-bottom:21px}
 <h2>选择合适的安装包</h2><ol>
 <li><b>Windows x64</b><p>下载 EXE，退出正在运行的 WisdomLib。点「下一步 → 浏览」，选一个空文件夹或沿用上次的安装目录。安装完成后从开始菜单打开。更改程序位置不会搬动素材库。</p></li>
 <li><b>macOS · Apple 芯片</b><p>下载 ZIP，解压后将 WisdomLib.app 放入「应用程序」。先确认所用的是 Apple 芯片 Mac。</p></li>
-<li><b>Android ARM64</b><p>下载 APK，在设备上核对来源，按系统提示安装。旧试用版和稳定版各自保存数据，先导出旧版资料并核对，再决定是否移除试用版。</p></li>
+<li><b>Android ARM64</b><p>下载 APK，核对来源后按系统提示安装。若旧版提示保存失败，直接用浏览器从产品主页下载 Android 整包。已有稳定版可直接覆盖安装，请先备份资料，无需卸载。早期试用版和稳定版各自保存数据，先导出试用版资料并核对。</p></li>
 <li><b>更新已有版本</b><p>打开「使用教程 → 关于与更新」，点击「检查更新」。可选自动、Gitee 或 GitHub。应用会核验版本签名与下载文件，安装时间由你决定。「启动时检查更新」默认关闭，开启后每天最多检查一次。</p></li>
 </ol>
-<aside>升级前备份重要资料。Mac 版尚未经过 Apple 公证，Windows 安装程序尚无发布者签名。请核对发行页上的 SHA-256。遇到系统拦截时保留安全保护。iPhone 暂未开放下载。</aside>
+<div role="note">升级前备份重要资料。Mac 版尚未经过 Apple 公证，Windows 安装程序尚无发布者签名。请核对发行页上的 SHA-256。遇到系统拦截时保留安全保护。iPhone 暂未开放下载。</div>
 <a class="up" href="#contents">回到目录 ↑</a></section>
 <section id="library"><p class="eyebrow">02　添加素材</p>
 <h2>收好第一组照片和文稿</h2><ol>
@@ -89,7 +89,7 @@ section+section{margin-top:30px;padding-top:30px}h2{margin-bottom:21px}
 <li><b>保留原有层级</b><p>电脑端用「复制目录内容」归集一组文件夹。核对目标路径、文件数量和重复提示后再写入。复制会占用额外空间，源文件仍在原处。</p></li>
 <li><b>给后续整理留线索</b><p>打开素材详情，为照片标星或添加「封面」标签。下次可以直接点「星标」，或搜索 #封面。</p></li>
 </ol>
-<aside>已经有 WisdomLib 素材库时，直接切换到它的根目录。新库从空白开始，网页里的示例照片不会进入你的文件夹。</aside>
+<div role="note">已经有 WisdomLib 素材库时，直接切换到它的根目录。新库从空白开始，网页里的示例照片不会进入你的文件夹。</div>
 <figure><a href="./library.jpg"><img src="./library.jpg" loading="lazy" width="1960" height="1290" alt="在图片视图查看原件、星级和标签"></a><figcaption>在图片视图查看原件、星级和标签</figcaption></figure>
 <a class="up" href="#contents">回到目录 ↑</a></section>
 <section id="search"><p class="eyebrow">03　搜索与索引</p>
@@ -99,7 +99,7 @@ section+section{margin-top:30px;padding-top:30px}h2{margin-bottom:21px}
 <li><b>跨项目找决定</b><p>在「搜索选项」打开「深度搜索」，试着搜「咖啡店开业的文案和配色」。用来源、时间和类型缩小范围，从结果回到原文件、对话或项目。</p></li>
 <li><b>补建索引</b><p>结果不全时，先清掉筛选条件，再点深度搜索中的磁盘图标，进入「离线索引与空间」。核对待处理项目，按需补建文稿或视频索引。</p></li>
 </ol>
-<aside>本机使用 BGE 和 Chinese-CLIP 生成向量。清理 AI 索引会影响相关性搜索，保留原件。索引预算只计算这一部分数据，原件、模型和其他数据库另计。</aside>
+<div role="note">本机使用 BGE 和 Chinese-CLIP 生成向量。清理 AI 索引会影响相关性搜索，保留原件。索引预算只计算这一部分数据，原件、模型和其他数据库另计。</div>
 <figure><a href="./search.jpg"><img src="./search.jpg" loading="lazy" width="1960" height="1290" alt="在项目里搜「水」，从不同文件夹选出湖面、海滩和海浪"></a><figcaption>在项目里搜「水」，从不同文件夹选出湖面、海滩和海浪</figcaption></figure>
 <a class="up" href="#contents">回到目录 ↑</a></section>
 <section id="organize"><p class="eyebrow">04　时间线与整理</p>
@@ -118,7 +118,7 @@ section+section{margin-top:30px;padding-top:30px}h2{margin-bottom:21px}
 <li><b>整理历史会话</b><p>电脑端打开「AI 会话」，按来源和时间筛选本机记录，再批量归集。也可以从「归集」导入支持的 ChatGPT、Claude 导出包。</p></li>
 <li><b>换一个智能体接续</b><p>打开原对话，选择接续智能体。检查即将携带的上下文，输入新问题，再确认发送。原对话会保留。</p></li>
 </ol>
-<aside>自动归集按来源开启。在「来源与许可」检查保存范围、暂停来源或查看待整理内容。隐私对话请先检查正文和同步位置。</aside>
+<div role="note">自动归集按来源开启。在「来源与许可」检查保存范围、暂停来源或查看待整理内容。隐私对话请先检查正文和同步位置。</div>
 <a class="up" href="#contents">回到目录 ↑</a></section>
 <section id="agents"><p class="eyebrow">06　智能体接入</p>
 <h2>选择谁来协助检索和整理</h2><ol>
@@ -128,7 +128,7 @@ section+section{margin-top:30px;padding-top:30px}h2{margin-bottom:21px}
 <li><b>看懂桌面版状态</b><p>看到「已安装桌面版」说明软件已被识别。ChatGPT 需要可用的内置 Codex 才能直接接收任务，也可以从中转站复制内容到桌面应用。WorkBuddy 需要相应的内置命令，部分版本还需要 Node.js。也可以选择独立的 Codex 或 CodeBuddy。</p></li>
 <li><b>使用模型供应商</b><p>在「内置智能体」选择供应商，核对接口地址和模型名，按提示配置凭据并测试。手机可以使用此方式接入。</p></li>
 </ol>
-<aside>本地安装的智能体仍可能连接其服务商、保存会话或产生费用。发送前确认提供方、文字、图片和附件范围。</aside>
+<div role="note">本地安装的智能体仍可能连接其服务商、保存会话或产生费用。发送前确认提供方、文字、图片和附件范围。</div>
 <a class="up" href="#contents">回到目录 ↑</a></section>
 <section id="project"><p class="eyebrow">07　中转站与项目</p>
 <h2>为一期山野影像选封面</h2><ol>
@@ -137,7 +137,7 @@ section+section{margin-top:30px;padding-top:30px}h2{margin-bottom:21px}
 <li><b>按故事安排进度</b><p>在项目工作台打开「故事与排期」，按选图、写稿、审阅安排步骤和日期。再次制作同类内容时复用流程。</p></li>
 <li><b>交接给协作者或智能体</b><p>项目交接前检查文件版本和会话范围。只希望智能体帮忙选图时，从中转站选择任务素材和智能体，确认预览后发送。</p></li>
 </ol>
-<aside>移出中转站或移除项目关联会保留原件。项目记录保存在对应的本机资料中，跨设备带走项目请使用交接包。</aside>
+<div role="note">移出中转站或移除项目关联会保留原件。项目记录保存在对应的本机资料中，跨设备带走项目请使用交接包。</div>
 <figure><a href="./project.jpg"><img src="./project.jpg" loading="lazy" width="1960" height="1290" alt="在项目工作台把拍摄清单和候选封面放在同一个项目里"></a><figcaption>在项目工作台把拍摄清单和候选封面放在同一个项目里</figcaption></figure>
 <a class="up" href="#contents">回到目录 ↑</a></section>
 <section id="privacy"><p class="eyebrow">08　数据安全</p>
@@ -147,7 +147,7 @@ section+section{margin-top:30px;padding-top:30px}h2{margin-bottom:21px}
 <li><b>决定是否传输</b><p>同一 Wi-Fi 下可配对直传，接收方确认后才接收。需要跨网络时，可手动上传到自己的 WebDAV 网盘或 NAS。若根目录已受系统或第三方云盘管理，云盘客户端可能按自己的规则自动上传。</p></li>
 <li><b>检查 AI 发送内容</b><p>使用内置智能体接入模型 API，或把任务交给外部智能体时，先核对服务商和发送范围。即使智能体安装在这台电脑上，也可能把任务内容发送给其服务商。</p></li>
 </ol>
-<aside>检查更新会联系 GitHub 或 Gitee 获取版本信息，无需上传素材。同步和直传会在另一处生成文件副本，不能替代独立备份。</aside>
+<div role="note">检查更新会联系 GitHub 或 Gitee 获取版本信息，无需上传素材。同步和直传会在另一处生成文件副本，不能替代独立备份。</div>
 <a class="up" href="#contents">回到目录 ↑</a></section>
 <section id="transfer"><p class="eyebrow">09　直传与同步</p>
 <h2>在另一台设备继续使用</h2><ol>
@@ -156,7 +156,7 @@ section+section{margin-top:30px;padding-top:30px}h2{margin-bottom:21px}
 <li><b>云盘同步文件夹</b><p>将素材库放在个人云盘同步目录，等待上传完成。在另一台电脑上把文件下载到本机，再打开同一素材库根目录。</p></li>
 <li><b>WebDAV 或 NAS</b><p>在「云盘同步」里填写服务地址和专用密码，先在原设备核对清单并上传，再在新设备连接同一位置，比对后下载。</p></li>
 </ol>
-<aside>一个目录同时只用一种同步方式。云盘可能同步你的删除操作，首次同步前另存备份。</aside>
+<div role="note">一个目录同时只用一种同步方式。云盘可能同步你的删除操作，首次同步前另存备份。</div>
 <figure><a href="./nearby.jpg"><img src="./nearby.jpg" loading="lazy" width="2180" height="1400" alt="电脑和手机在局域网中完成配对，选择要传输的内容"></a><figcaption>电脑和手机在局域网中完成配对，选择要传输的内容</figcaption></figure>
 <a class="up" href="#contents">回到目录 ↑</a></section>
 <section id="help"><p class="eyebrow">10　帮助与快捷键</p>
