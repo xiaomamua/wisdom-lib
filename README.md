@@ -8,23 +8,23 @@
 
 产品主页　[https://xiaomamua.github.io/wisdom-lib/](https://xiaomamua.github.io/wisdom-lib/)
 
-[图文使用手册](./GUIDE.md) · [在线阅读](https://xiaomamua.github.io/wisdom-lib/guide.html) · [GitHub 全部版本](https://github.com/xiaomamua/wisdom-lib/releases) · [Gitee 发行页](https://gitee.com/muama/wisdom-lib/releases/tag/v0.17.1)
+[图文使用手册](./GUIDE.md) · [在线阅读](https://xiaomamua.github.io/wisdom-lib/guide.html) · [GitHub 全部版本](https://github.com/xiaomamua/wisdom-lib/releases) · [Gitee 发行页](https://gitee.com/muama/wisdom-lib/releases/tag/v0.17.2)
 
-## 下载 v0.17.1
+## 下载 v0.17.2
 
 | 平台 | GitHub 完整安装包 | 大小 | Gitee 下载 |
 | --- | --- | --- | --- |
-| macOS · Apple 芯片 | [下载 ZIP](https://github.com/xiaomamua/wisdom-lib/releases/download/v0.17.1/WisdomLib-macOS-arm64.zip) | 190.8 MiB | [.001](https://gitee.com/muama/wisdom-lib/releases/download/v0.17.1/WisdomLib-macOS-arm64.zip.001) · [.002](https://gitee.com/muama/wisdom-lib/releases/download/v0.17.1/WisdomLib-macOS-arm64.zip.002) · [.003](https://gitee.com/muama/wisdom-lib/releases/download/v0.17.1/WisdomLib-macOS-arm64.zip.003) |
-| Windows · x64 | [下载 EXE](https://github.com/xiaomamua/wisdom-lib/releases/download/v0.17.1/WisdomLib-Setup-Windows-x64.exe) | 179.8 MiB | [.001](https://gitee.com/muama/wisdom-lib/releases/download/v0.17.1/WisdomLib-Setup-Windows-x64.exe.001) · [.002](https://gitee.com/muama/wisdom-lib/releases/download/v0.17.1/WisdomLib-Setup-Windows-x64.exe.002) |
-| Android · ARM64 | [下载 APK](https://github.com/xiaomamua/wisdom-lib/releases/download/v0.17.1/WisdomLib-Android-arm64.apk) | 210.0 MiB | [.001](https://gitee.com/muama/wisdom-lib/releases/download/v0.17.1/WisdomLib-Android-arm64.apk.001) · [.002](https://gitee.com/muama/wisdom-lib/releases/download/v0.17.1/WisdomLib-Android-arm64.apk.002) · [.003](https://gitee.com/muama/wisdom-lib/releases/download/v0.17.1/WisdomLib-Android-arm64.apk.003) |
+| macOS · Apple 芯片 | [下载 ZIP](https://github.com/xiaomamua/wisdom-lib/releases/download/v0.17.2/WisdomLib-macOS-arm64.zip) | 190.8 MiB | 请使用 GitHub 整包 |
+| Windows · x64 | [下载 EXE](https://github.com/xiaomamua/wisdom-lib/releases/download/v0.17.2/WisdomLib-Setup-Windows-x64.exe) | 179.8 MiB | 请使用 GitHub 整包 |
+| Android · ARM64 | [下载 APK](https://github.com/xiaomamua/wisdom-lib/releases/download/v0.17.2/WisdomLib-Android-arm64.apk) | 210.0 MiB | 请使用 GitHub 整包 |
 
 **首次安装**建议直接下载 GitHub 整包。Windows 可在安装向导点「浏览」选择位置，升级默认沿用上次目录。macOS 需使用 Apple 芯片。Android 稳定版与旧试用版各自保存数据，先导出旧版资料。iPhone 暂未开放下载。
 
-**Android 升级**时如果旧版提示保存失败，可用浏览器[下载完整 APK](https://github.com/xiaomamua/wisdom-lib/releases/download/v0.17.1/WisdomLib-Android-arm64.apk)。先备份资料，核对校验值后直接覆盖安装，无需卸载原稳定版。
+**Android 升级**时如果旧版提示保存失败，可用浏览器[下载完整 APK](https://github.com/xiaomamua/wisdom-lib/releases/download/v0.17.2/WisdomLib-Android-arm64.apk)。先备份资料，核对校验值后直接覆盖安装，无需卸载原稳定版。
 
-**使用 Gitee** 时，已安装的客户端可从「使用教程 → 关于与更新」选择 Gitee，自动合并并核验文件。手动下载需取同一行的所有分卷，按[分卷合并说明](https://gitee.com/muama/wisdom-lib/releases/tag/v0.17.1)操作，勿直接运行单个分卷。
+本版请先从 GitHub 下载完整安装包，Gitee 发行页提供版本说明。
 
-[安装与升级](https://xiaomamua.github.io/wisdom-lib/guide.html#install) · [下载 SHA256SUMS](https://github.com/xiaomamua/wisdom-lib/releases/download/v0.17.1/SHA256SUMS) · [本版发行说明](https://github.com/xiaomamua/wisdom-lib/releases/tag/v0.17.1)
+[安装与升级](https://xiaomamua.github.io/wisdom-lib/guide.html#install) · [下载 SHA256SUMS](https://github.com/xiaomamua/wisdom-lib/releases/download/v0.17.2/SHA256SUMS) · [本版发行说明](https://github.com/xiaomamua/wisdom-lib/releases/tag/v0.17.2)
 
 > 安装前请备份重要资料，并核对来源和完整文件的 SHA-256。macOS 包为本机签名，尚未经过 Apple 公证。Windows 安装程序尚无发布者签名。
 
@@ -81,9 +81,8 @@
 
 ## 本版更新
 
-- Windows 改用无边框窗口，支持拖动、双击最大化、边缘缩放和自定义窗口按钮。
-- Windows 安装时可选择目录，升级默认沿用上次的安装位置。
-- 改进 Windows 对商店应用、自定义安装目录和 npm 命令的识别。区分已安装的桌面应用和可直接调用的智能体。
-- 启用全新的折页 W 图标，统一应用和浏览器扩展标识。使用教程新增在线图文手册，介绍本机存储、局域网直传和个人网盘同步。
+- 修复部分 Android 设备下载更新后无法选择保存位置的问题。使用 0.17.0 或 0.17.1 时，如提示保存失败，请从产品主页下载完整 APK，备份资料后直接覆盖安装。
+- 改进 Android 对本机图片、视频和临时文件目录的识别。保存失败时会提示如何处理。
+- 包含 0.17.1 的折页 W 图标和 Windows 更新，支持无边框窗口、自选安装目录以及更完整的本机智能体识别。
 
 本仓库提供应用下载、说明、签名更新信息和静态页面。发行标签归档只包含发布说明与校验值。截图来自隔离测试库，照片使用 [Unsplash 样片](https://unsplash.com/license)。应用首次打开不会写入演示数据。
