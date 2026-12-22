@@ -8,23 +8,23 @@
 
 产品主页　[https://xiaomamua.github.io/wisdom-lib/](https://xiaomamua.github.io/wisdom-lib/)
 
-[图文使用手册](./GUIDE.md) · [在线阅读](https://xiaomamua.github.io/wisdom-lib/guide.html) · [GitHub 最新版](https://github.com/xiaomamua/wisdom-lib/releases/latest) · [Gitee 发行页](https://gitee.com/muama/wisdom-lib/releases/tag/v1.0.0)
+[图文使用手册](./GUIDE.md) · [在线阅读](https://xiaomamua.github.io/wisdom-lib/guide.html) · [GitHub 最新版](https://github.com/xiaomamua/wisdom-lib/releases/latest) · [CNB 发行页](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/tag/v1.0.0)
 
 ## 下载
 
-| 平台 | 大小 | Gitee 下载 | GitHub 下载 |
+| 平台 | 大小 | CNB 下载 | GitHub 下载 |
 | --- | --- | --- | --- |
-| macOS · Apple 芯片 | 189.4 MiB | [下载 ZIP](https://xiaomamua.github.io/wisdom-lib/#download-macOS-arm64) | [下载 ZIP](https://github.com/xiaomamua/wisdom-lib/releases/download/v1.0.0/WisdomLib-macOS-arm64.zip) |
-| Windows · x64 | 179.1 MiB | [下载 EXE](https://xiaomamua.github.io/wisdom-lib/#download-Windows-x64) | [下载 EXE](https://github.com/xiaomamua/wisdom-lib/releases/download/v1.0.0/WisdomLib-Setup-Windows-x64.exe) |
-| Android · ARM64 | 208.4 MiB | [下载 APK](https://xiaomamua.github.io/wisdom-lib/#download-Android-arm64) | [下载 APK](https://github.com/xiaomamua/wisdom-lib/releases/download/v1.0.0/WisdomLib-Android-arm64.apk) |
+| macOS · Apple 芯片 | 189.4 MiB | [下载 ZIP](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.0.0/WisdomLib-macOS-arm64.zip) | [下载 ZIP](https://github.com/xiaomamua/wisdom-lib/releases/download/v1.0.0/WisdomLib-macOS-arm64.zip) |
+| Windows · x64 | 179.1 MiB | [下载 EXE](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.0.0/WisdomLib-Setup-Windows-x64.exe) | [下载 EXE](https://github.com/xiaomamua/wisdom-lib/releases/download/v1.0.0/WisdomLib-Setup-Windows-x64.exe) |
+| Android · ARM64 | 208.4 MiB | [下载 APK](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.0.0/WisdomLib-Android-arm64.apk) | [下载 APK](https://github.com/xiaomamua/wisdom-lib/releases/download/v1.0.0/WisdomLib-Android-arm64.apk) |
 
-**首次安装**　在[下载页](https://xiaomamua.github.io/wisdom-lib/#download)选择平台，默认使用 Gitee，也可切换到 GitHub。已安装的用户可在「使用教程 → 关于与更新」里检查更新。
+**首次安装**　在[下载页](https://xiaomamua.github.io/wisdom-lib/#download)选择平台，默认从 CNB 下载完整安装包，也可切换到 GitHub。
 
 Windows 可在安装向导点「浏览」选择位置，升级默认沿用上次目录。macOS 需使用 Apple 芯片。Android 稳定版与旧试用版各自保存数据，先导出旧版资料。iPhone 暂未开放下载。
 
-**Android 升级**时如果旧版提示保存失败，可用浏览器[下载完整 APK](https://github.com/xiaomamua/wisdom-lib/releases/download/v1.0.0/WisdomLib-Android-arm64.apk)。先备份资料，核对校验值后直接覆盖安装，无需卸载原稳定版。
+**Android 升级**时如果旧版提示保存失败，可用浏览器[下载完整 APK](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.0.0/WisdomLib-Android-arm64.apk)。先备份资料，核对校验值后直接覆盖安装，无需卸载原稳定版。
 
-[安装与升级](https://xiaomamua.github.io/wisdom-lib/guide.html#install) · [下载 SHA256SUMS](https://github.com/xiaomamua/wisdom-lib/releases/download/v1.0.0/SHA256SUMS) · [v1.0.0 发行说明](https://github.com/xiaomamua/wisdom-lib/releases/tag/v1.0.0)
+[安装与升级](https://xiaomamua.github.io/wisdom-lib/guide.html#install) · [下载 SHA256SUMS](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.0.0/SHA256SUMS) · [v1.0.0 发行说明](https://github.com/xiaomamua/wisdom-lib/releases/tag/v1.0.0)
 
 > 安装前请备份重要资料，并核对来源和完整文件的 SHA-256。macOS 包为本机签名，尚未经过 Apple 公证。Windows 安装程序尚无发布者签名。
 
@@ -57,7 +57,7 @@ Windows 可在安装向导点「浏览」选择位置，升级默认沿用上次
 | 用自己的网盘同步 | 在「云盘同步」里手动上传到自己的 WebDAV 网盘或 NAS，另一端核对清单后下载原件。也能使用个人云盘的同步文件夹，云盘客户端可能按其设置自动上传。 |
 | 请智能体帮忙 | 先核对任务预览、接收方和发送范围。模型 API 和已安装的第三方智能体都可能把选中的内容发往服务商。 |
 
-自动归集按来源开启，可随时暂停。检查更新会访问 GitHub 或 Gitee，无需上传个人素材。请为重要资料另存备份。[数据安全说明](https://xiaomamua.github.io/wisdom-lib/guide.html#privacy) · [直传和同步步骤](https://xiaomamua.github.io/wisdom-lib/guide.html#transfer)
+自动归集按来源开启，可随时暂停。检查更新会访问所选的发布平台，无需上传个人素材。请为重要资料另存备份。[数据安全说明](https://xiaomamua.github.io/wisdom-lib/guide.html#privacy) · [直传和同步步骤](https://xiaomamua.github.io/wisdom-lib/guide.html#transfer)
 
 ![局域网直传时，电脑端和手机端配对成功后的操作界面](./nearby.jpg)
 
@@ -91,7 +91,7 @@ Windows 可在安装向导点「浏览」选择位置，升级默认沿用上次
 
 **怎么查教程、检查新版？**
 
-电脑按 **F1**，手机点「归集 → 使用教程」。搜索一个操作即可查看步骤。在「关于与更新」检查版本，可选自动、GitHub 或 Gitee。启动检查默认关闭。
+电脑按 **F1**，手机点「归集 → 使用教程」。搜索一个操作即可查看步骤。在「关于与更新」检查版本，旧版用户可选择 GitHub。启动检查默认关闭。
 
 ![应用内的使用教程](./guide.jpg)
 

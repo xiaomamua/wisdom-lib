@@ -11,7 +11,7 @@
 1. **Windows x64**　下载 EXE，退出正在运行的 WisdomLib。点「下一步 → 浏览」，选一个空文件夹或沿用上次的安装目录。安装完成后从开始菜单打开。更改程序位置不会搬动素材库。
 2. **macOS · Apple 芯片**　下载 ZIP，解压后将 WisdomLib.app 放入「应用程序」。先确认所用的是 Apple 芯片 Mac。
 3. **Android ARM64**　下载 APK，核对来源后按系统提示安装。若旧版提示保存失败，直接用浏览器从产品主页下载 Android 整包。已有稳定版可直接覆盖安装，请先备份资料，无需卸载。早期试用版和稳定版各自保存数据，先导出试用版资料并核对。
-4. **更新已有版本**　打开「使用教程 → 关于与更新」，点击「检查更新」。可选自动、Gitee 或 GitHub。应用会核验版本签名与下载文件，安装时间由你决定。「启动时检查更新」默认关闭，开启后每天最多检查一次。
+4. **更新已有版本**　打开「使用教程 → 关于与更新」，点击「检查更新」。使用旧版时可选择 GitHub，或从产品主页选择 CNB 下载完整安装包。应用会核验版本签名与下载文件，安装时间由你决定。「启动时检查更新」默认关闭，开启后每天最多检查一次。
 
 > 升级前备份重要资料。Mac 版尚未经过 Apple 公证，Windows 安装程序尚无发布者签名。请核对发行页上的 SHA-256。遇到系统拦截时保留安全保护。iPhone 暂未开放下载。
 
@@ -81,7 +81,7 @@
 3. **决定是否传输**　同一 Wi-Fi 下可配对直传，接收方确认后才接收。需要跨网络时，可手动上传到自己的 WebDAV 网盘或 NAS。若根目录已受系统或第三方云盘管理，云盘客户端可能按自己的规则自动上传。
 4. **检查 AI 发送内容**　使用内置智能体接入模型 API，或把任务交给外部智能体时，先核对服务商和发送范围。即使智能体安装在这台电脑上，也可能把任务内容发送给其服务商。
 
-> 检查更新会联系 GitHub 或 Gitee 获取版本信息，无需上传素材。同步和直传会在另一处生成文件副本，不能替代独立备份。
+> 检查更新会联系所选的发布平台 获取版本信息，无需上传素材。同步和直传会在另一处生成文件副本，不能替代独立备份。
 
 ## 9. 直传与同步 · 在另一台设备继续使用
 
@@ -114,4 +114,4 @@
 
 > 买断码在绑定的设备上长期有效。自选 AI 服务和网盘的费用由相应服务商收取。
 
-WisdomLib v1.0.0　·　[GitHub 最新版](https://github.com/xiaomamua/wisdom-lib/releases/latest) · [Gitee 最新版](https://gitee.com/muama/wisdom-lib/releases) · [产品主页](https://xiaomamua.github.io/wisdom-lib/)
+WisdomLib v1.0.0　·　[GitHub 最新版](https://github.com/xiaomamua/wisdom-lib/releases/latest) · [CNB 最新版](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/latest) · [产品主页](https://xiaomamua.github.io/wisdom-lib/)
