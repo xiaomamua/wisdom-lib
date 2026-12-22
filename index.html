@@ -96,7 +96,41 @@ figcaption{color:var(--muted);font-size:14px;text-align:center;margin-top:21px}
 .privacy dt svg{color:#1968b9}.privacy dd{margin:4px 0 0 33px;color:var(--muted);font-size:15px}
 .privacy .fine{font-size:14px;line-height:1.7;color:var(--muted);margin:8px 0 0 33px}
 .privacy img{width:100%}
-.download{text-align:center}
+.price-link{display:inline-block;margin-top:8px;color:#cee4ff;font-size:14px}
+.pricing .section-head{margin-bottom:24px}
+.pricing h2{font-size:clamp(32px,3.5vw,49px)}
+.offer>p,.license-steps p{color:var(--muted)}
+.offer .baseline{font-size:19px;font-weight:560;color:var(--ink);margin-bottom:4px}
+.rates{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:32px 0;margin:38px 0 45px;background:linear-gradient(112deg,#eef6ff 0%,#f7f9fc 48%,#f1f4fd);border-radius:26px;border:1px solid #dfe9f4}
+.rate{padding:0 12px;text-align:center;min-width:0}
+.rate+.rate{border-left:1px solid #cfdbee}
+.rate dt{font-weight:560;letter-spacing:.04em}
+.rate strong{display:block;font-weight:640;font-size:clamp(31px,3.22vw,46px);letter-spacing:-.04em;line-height:1.3;margin:9px 0 4px;font-variant-numeric:tabular-nums}
+.rate span{color:var(--muted);font-size:14px}
+.rate-trial strong{color:var(--blue)}
+.license-steps{display:grid;grid-template-columns:1fr 1fr;gap:10%;align-items:start}
+.license-steps h3{font-size:24px;letter-spacing:-.02em}
+.license-steps p{font-size:15px;margin-top:12px}
+.license-faq{border-top:1px solid var(--line)}
+.license-faq details{border-bottom:1px solid var(--line)}
+.license-faq summary{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:560;cursor:pointer;list-style:none;padding:15px 0}
+.license-faq summary::-webkit-details-marker{display:none}
+.license-faq summary:after{content:"+";font-size:24px;color:var(--blue);line-height:1}
+.license-faq details[open] summary:after{content:"−"}
+.license-faq summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.license-faq summary:hover{color:var(--blue)}
+.license-faq p{margin:0 24px 19px 0}
+@media(max-width:760px){
+  .license-steps{grid-template-columns:1fr;gap:24px}
+  .offer .baseline{font-size:17px}
+  .rates{display:block;padding:6px 18px;border-radius:18px;margin:23px 0 31px}
+  .rate{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+  .rate+.rate{border-left:0;border-top:1px solid #d6e2f0}
+  .rate dd{display:flex;align-items:center;flex-direction:row-reverse;gap:14px}
+  .rate strong{margin:0;font-size:24px;min-width:62px;text-align:right}
+  .rate span{font-size:13px}
+}
+.download{text-align:center;background:linear-gradient(180deg,#f6f9fd,#fff)}
 .appmark{width:76px;margin:0 auto 24px;border-radius:22%;box-shadow:0 12px 25px -8px #263f6e55,0 2px 6px #1b386522}
 .download .detail{margin:18px auto 0;color:var(--muted);font-size:17px;max-width:680px}
 .files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:42px auto 24px;max-width:1050px}
@@ -188,17 +222,18 @@ footer a{color:inherit}.foot-links{font-size:14px}.foot-links a:hover{color:var(
 </svg>
 <header><nav class="wrap" aria-label="主导航">
 <a class="brand" href="#top"><img alt="" src="./icon.png" width="33" height="33">WisdomLib</a>
-<div class="links"><a class="desktop" href="#tour">功能介绍</a><a class="desktop" href="#privacy">数据安全</a><a href="./guide.html">使用手册</a><a class="btn" href="#download">下载应用</a></div>
+<div class="links"><a class="desktop" href="#tour">功能介绍</a><a class="desktop" href="#privacy">数据安全</a><a class="desktop" href="#pricing">授权与价格</a><a href="./guide.html">使用手册</a><a class="btn" href="#download">下载应用</a></div>
 </nav></header>
 <main id="main">
 <section class="hero" aria-labelledby="headline">
 <div class="backdrop"></div>
 <div class="wrap intro">
-<a class="version" href="https://github.com/xiaomamua/wisdom-lib/releases/tag/v0.17.2"><b>v0.17.2</b> 本地智能素材库 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4.5 4H12v7.5"/></svg></a>
+<a class="version" href="https://github.com/xiaomamua/wisdom-lib/releases/tag/v0.18.0"><b>v0.18.0</b> 本地智能素材库 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4.5 4H12v7.5"/></svg></a>
 <h1 id="headline">记得画面，<span>就能找到。</span></h1>
 <p>把照片、文档、网页和 AI 对话放在一起。<br>按内容搜索，按项目整理，<a href="#privacy">默认保存在本机。</a></p>
 <div class="actions"><a class="btn" href="#download"><svg aria-hidden="true"><use href="#arrow"/></svg>下载 WisdomLib</a><a class="btn ghost" href="#tour">看看怎么用 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></a></div>
 <div class="platforms">macOS &nbsp; · &nbsp; Windows &nbsp; · &nbsp; Android</div>
+<a href="#pricing" class="price-link">基础免费 · 查看高级授权 ↗</a>
 </div>
 <div class="stage">
 <figure class="product"><a href="./library.jpg"><img width="1960" height="1290" fetchpriority="high" src="./library.jpg" alt="桌面素材库的图片视图，按文件夹浏览山湖、海岸与建筑照片，右侧显示原件信息"></a></figure>
@@ -238,14 +273,26 @@ footer a{color:inherit}.foot-links{font-size:14px}.foot-links a:hover{color:var(
 <figure class="reveal"><a href="./nearby.jpg"><img loading="lazy" src="./nearby.jpg" width="2180" height="1400" alt="局域网直传中，电脑与手机两端完成配对，等待选择文件"></a>
 <figcaption>配对后，可以直接选文件、文件夹或素材库里的内容。<a href="./guide.html#transfer">查看步骤 ↗</a></figcaption></figure>
 </div></section>
+<section id="pricing" class="wrap section pricing" aria-labelledby="pricing-title">
+<div class="section-head reveal"><div><div class="kicker">授权与价格</div>
+<h2 id="pricing-title">基础免费，高级功能按需开启。</h2></div>
+<a href="./guide.html#license">查看激活步骤 ↗</a></div>
+<div class="offer reveal"><p class="baseline">本地文件管理、浏览、基础搜索和导出始终免费。</p>
+<p>体验和付费方案均可使用跨项目与会话深度搜索、智能整理与 AI 排序、智能体接续与素材发送。</p>
+<dl class="rates"><div class="rate rate-trial"><dt>体验</dt><dd><strong>免费</strong><span>7 天</span></dd></div><div class="rate rate-month"><dt>月度</dt><dd><strong>¥19</strong><span>1 个月</span></dd></div><div class="rate rate-quarter"><dt>季度</dt><dd><strong>¥49</strong><span>3 个月</span></dd></div><div class="rate rate-year"><dt>年度</dt><dd><strong>¥99</strong><span>12 个月</span></dd></div><div class="rate rate-lifetime"><dt>买断</dt><dd><strong>¥199</strong><span>长期有效</span></dd></div></dl>
+<div class="license-steps"><div><h3>在本机离线激活</h3>
+<p>打开「授权与价格」，选择方案，复制申请信息。请将所选方案和机器码私下发给作者，获取激活码。收到后，粘贴激活码即可使用。</p>
+<p>每份授权限一台设备，每台可体验一次。签发起算，续期保留剩余时间，不自动扣费。</p></div>
+<div class="license-faq"><details><summary>到期后，原来的文件怎么办？</summary><p>保留原件、标签和已有记录，仍可在本地浏览、管理、基础搜索和导出。</p></details><details><summary>可以换设备吗？</summary><p>换机或重装导致机器码改变时，请私下联系作者，提供原授权编号和新机器码。</p></details><details><summary>买断还需续费吗？</summary><p>买断码在绑定的设备上长期有效。自选 AI 服务和网盘的费用由相应服务商收取。</p></details></div></div></div>
+</section>
 <section class="section download" id="download" aria-labelledby="download-title"><div class="wrap reveal">
 <img class="appmark" src="./icon.png" width="76" height="76" alt="">
-<div class="kicker">WisdomLib　·　稳定版 v0.17.2</div><h2 id="download-title">选择你的设备</h2>
-<p class="detail">下载完整安装包，打开就能从自己的文件开始。</p>
-<div class="files"><a class="file" href="https://github.com/xiaomamua/wisdom-lib/releases/download/v0.17.2/WisdomLib-macOS-arm64.zip"><div><strong>macOS</strong><span>Apple 芯片 &nbsp;·&nbsp; ZIP &nbsp;·&nbsp; 190.8 MiB</span></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-<a class="file" href="https://github.com/xiaomamua/wisdom-lib/releases/download/v0.17.2/WisdomLib-Setup-Windows-x64.exe"><div><strong>Windows</strong><span>x64 &nbsp;·&nbsp; EXE &nbsp;·&nbsp; 179.8 MiB</span></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-<a class="file" href="https://github.com/xiaomamua/wisdom-lib/releases/download/v0.17.2/WisdomLib-Android-arm64.apk"><div><strong>Android</strong><span>ARM64 &nbsp;·&nbsp; APK &nbsp;·&nbsp; 210.0 MiB</span></div><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
-<div class="mirrors"><a href="https://gitee.com/muama/wisdom-lib/releases/tag/v0.17.2">Gitee 分卷下载 ↗</a><a href="https://github.com/xiaomamua/wisdom-lib/releases/tag/v0.17.2">版本说明与校验值 ↗</a><a href="./guide.html#install">安装与升级 ↗</a></div>
+<div class="kicker">WisdomLib　·　稳定版 v0.18.0</div><h2 id="download-title">选择你的设备</h2>
+<p class="detail">基础功能免费使用，<a href="#pricing">高级功能可申请 7 天体验</a>。</p>
+<div class="files"><a class="file" href="https://github.com/xiaomamua/wisdom-lib/releases/download/v0.18.0/WisdomLib-macOS-arm64.zip"><div><strong>macOS</strong><span>Apple 芯片 &nbsp;·&nbsp; ZIP &nbsp;·&nbsp; 189.4 MiB</span></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<a class="file" href="https://github.com/xiaomamua/wisdom-lib/releases/download/v0.18.0/WisdomLib-Setup-Windows-x64.exe"><div><strong>Windows</strong><span>x64 &nbsp;·&nbsp; EXE &nbsp;·&nbsp; 179.1 MiB</span></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<a class="file" href="https://github.com/xiaomamua/wisdom-lib/releases/download/v0.18.0/WisdomLib-Android-arm64.apk"><div><strong>Android</strong><span>ARM64 &nbsp;·&nbsp; APK &nbsp;·&nbsp; 208.4 MiB</span></div><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<div class="mirrors"><a href="https://gitee.com/muama/wisdom-lib/releases/tag/v0.18.0">Gitee 发行说明 ↗</a><a href="https://github.com/xiaomamua/wisdom-lib/releases/tag/v0.18.0">版本说明与校验值 ↗</a><a href="./guide.html#install">安装与升级 ↗</a></div>
 <p class="facts">在「使用教程 → 关于与更新」可选择 GitHub 或 Gitee，核验下载后手动安装。<br>macOS 包为本机签名，尚未公证。Windows 安装程序尚无发布者签名。Android 稳定版与旧试用版可同时保留，请先导出旧版资料。iPhone 暂未开放下载。</p>
 </div></section>
 </main>
