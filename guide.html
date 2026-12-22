@@ -26,13 +26,13 @@ header{background:#000;border-bottom:1px solid #ffffff21}.bar,.brand,footer{disp
 .download:hover,.brand:hover{text-decoration:none}.download:hover{background:#0071e3}
 .intro{color:#fff;background:linear-gradient(100deg,#000 4%,#000b 52%,#0002),#001730 url('./alpine.jpg') 50% 74%/cover no-repeat}
 .intro>div{padding-block:clamp(36px,5vw,66px)}
-.eyebrow{color:#83c7ff;font-size:14px;font-weight:620;letter-spacing:.02em}
-.intro h1{margin:6px 0 11px}.intro p:last-child{max-width:32em;color:#e7f3ff;text-wrap:pretty;font-size:clamp(15px,1.8vw,18px)}
+.eyebrow{color:var(--blue);font-size:14px;font-weight:620;letter-spacing:.02em}
+.intro h1{margin:0 0 11px}.intro p:last-child{max-width:30em;color:#e7f3ff;text-wrap:balance;font-size:clamp(15px,1.8vw,18px)}
 .layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(42px,8vw,105px);padding-block:54px}
 nav{align-self:start;position:sticky;top:28px;scroll-margin-top:24px}
 nav p{font-size:14px;color:var(--muted);margin-bottom:10px;font-weight:600}
 nav a{display:flex;align-items:center;gap:13px;padding:9px 12px;margin-left:-12px;color:var(--ink);border-radius:9px;font-size:15px}
-nav span{color:#687693;font-size:12px;font-variant-numeric:tabular-nums}
+nav span{color:#5d6b82;font-size:12px;font-variant-numeric:tabular-nums}
 nav a:hover,nav a:focus-visible{background:#eef3ff;color:var(--blue);text-decoration:none}
 article{min-width:0}section{scroll-margin-top:30px;overflow-wrap:anywhere}
 section+section{margin-top:42px;padding-top:42px;border-top:1px solid var(--line)}
@@ -65,9 +65,8 @@ section+section{margin-top:30px;padding-top:30px}h2{margin-bottom:21px}
 <header><div class="wrap bar"><a class="brand" href="./"><img width="32" height="32" src="./icon.png" alt="">WisdomLib</a><a class="download" href="./#download">下载应用</a></div></header>
 <main>
 <div class="intro"><div class="wrap">
-<p class="eyebrow">WisdomLib　/　v0.18.1</p>
 <h1>使用手册</h1>
-<p>从几张自己的照片开始。学会按画面找图，再把选中的照片、文稿和对话放到同一个项目里。</p>
+<p>从几张照片开始，试着按画面内容找图，再把选中的照片、文稿和对话放进同一个项目。</p>
 </div></div>
 <div class="wrap layout">
 <nav id="contents" aria-label="手册目录"><p>按任务查找</p>
@@ -183,7 +182,7 @@ section+section{margin-top:30px;padding-top:30px}h2{margin-bottom:21px}
 <li><b>选择高级授权</b><p>15 天免费体验 · 月度 ¥19 · 季度 ¥49 · 年度 ¥99 · 买断 ¥199。每份授权限一台设备，每台可体验一次。有效期从签发时起算，以激活码为准。续期保留剩余时间，不自动扣费。</p></li>
 <li><b>私下申请</b><p>电脑点左下角钥匙图标，手机打开「归集 → 授权与价格」。选择方案后复制申请信息，核对机器码和期限，私下发给作者。不要在公开评论或问题区发布机器码、订单信息或激活码。</p></li>
 <li><b>离线激活</b><p>收到作者签发的激活码后，点「已有激活码？立即激活」，粘贴以 WL1. 开头的整段内容，点「激活本机」。授权结果由客户端在本机验证，无需注册，也不会上传素材。</p></li>
-<li><b>核对体验时间</b><p>请先升级到 0.18.1 或更高版本再使用新体验码。激活后可在「授权与价格」查看实际体验天数和到期时间。升级不会改变旧码的到期日。</p></li>
+<li><b>核对体验时间</b><p>请先升级到最新版再使用新体验码。激活后可在「授权与价格」查看实际体验天数和到期时间。升级不会改变旧码的到期日。</p></li>
 <li><b>续期或买断</b><p>在原设备上选择「续期或买断」，确认原授权编号和所需时长。收到新码后选择「输入新激活码」。月度、季度和年度按北京时间的自然月计算，目标月无对应日期时取月底。</p></li>
 <li><b>换机或校时</b><p>授权不随素材同步。重装或换机后请核对机器码，未变化时可以重用原码。设备时间异常时，请先校准时间后重试。换机或重装导致机器码改变时，请私下联系作者，提供原授权编号和新机器码。</p></li>
 </ol>
@@ -192,6 +191,6 @@ section+section{margin-top:30px;padding-top:30px}h2{margin-bottom:21px}
 </article>
 </div>
 </main>
-<footer class="wrap"><a href="./">← 返回产品主页</a><span>WisdomLib　·　电脑按 F1 查看离线教程</span></footer>
+<footer class="wrap"><a href="./">← 返回产品主页</a><span>WisdomLib v1.0.0 · 电脑按 F1 查看教程</span></footer>
 </body>
 </html>
