@@ -8,23 +8,23 @@
 
 产品主页　[https://xiaomamua.github.io/wisdom-lib/](https://xiaomamua.github.io/wisdom-lib/)
 
-[图文使用手册](./GUIDE.md) · [在线阅读](https://xiaomamua.github.io/wisdom-lib/guide.html) · [GitHub 最新版](https://github.com/xiaomamua/wisdom-lib/releases/latest) · [Gitee 发行页](https://gitee.com/muama/wisdom-lib/releases/tag/v0.18.0)
+[图文使用手册](./GUIDE.md) · [在线阅读](https://xiaomamua.github.io/wisdom-lib/guide.html) · [GitHub 最新版](https://github.com/xiaomamua/wisdom-lib/releases/latest) · [Gitee 发行页](https://gitee.com/muama/wisdom-lib/releases/tag/v0.18.1)
 
-## 下载 v0.18.0
+## 下载 v0.18.1
 
 | 平台 | GitHub 完整安装包 | 大小 | Gitee 下载 |
 | --- | --- | --- | --- |
-| macOS · Apple 芯片 | [下载 ZIP](https://github.com/xiaomamua/wisdom-lib/releases/download/v0.18.0/WisdomLib-macOS-arm64.zip) | 189.4 MiB | [.001](https://gitee.com/muama/wisdom-lib/releases/download/v0.18.0/WisdomLib-macOS-arm64.zip.001) · [.002](https://gitee.com/muama/wisdom-lib/releases/download/v0.18.0/WisdomLib-macOS-arm64.zip.002) · [.003](https://gitee.com/muama/wisdom-lib/releases/download/v0.18.0/WisdomLib-macOS-arm64.zip.003) |
-| Windows · x64 | [下载 EXE](https://github.com/xiaomamua/wisdom-lib/releases/download/v0.18.0/WisdomLib-Setup-Windows-x64.exe) | 179.1 MiB | [.001](https://gitee.com/muama/wisdom-lib/releases/download/v0.18.0/WisdomLib-Setup-Windows-x64.exe.001) · [.002](https://gitee.com/muama/wisdom-lib/releases/download/v0.18.0/WisdomLib-Setup-Windows-x64.exe.002) |
-| Android · ARM64 | [下载 APK](https://github.com/xiaomamua/wisdom-lib/releases/download/v0.18.0/WisdomLib-Android-arm64.apk) | 208.4 MiB | [.001](https://gitee.com/muama/wisdom-lib/releases/download/v0.18.0/WisdomLib-Android-arm64.apk.001) · [.002](https://gitee.com/muama/wisdom-lib/releases/download/v0.18.0/WisdomLib-Android-arm64.apk.002) · [.003](https://gitee.com/muama/wisdom-lib/releases/download/v0.18.0/WisdomLib-Android-arm64.apk.003) |
+| macOS · Apple 芯片 | [下载 ZIP](https://github.com/xiaomamua/wisdom-lib/releases/download/v0.18.1/WisdomLib-macOS-arm64.zip) | 189.4 MiB | 请使用 GitHub 整包 |
+| Windows · x64 | [下载 EXE](https://github.com/xiaomamua/wisdom-lib/releases/download/v0.18.1/WisdomLib-Setup-Windows-x64.exe) | 179.1 MiB | 请使用 GitHub 整包 |
+| Android · ARM64 | [下载 APK](https://github.com/xiaomamua/wisdom-lib/releases/download/v0.18.1/WisdomLib-Android-arm64.apk) | 208.4 MiB | 请使用 GitHub 整包 |
 
 **首次安装**建议直接下载 GitHub 整包。Windows 可在安装向导点「浏览」选择位置，升级默认沿用上次目录。macOS 需使用 Apple 芯片。Android 稳定版与旧试用版各自保存数据，先导出旧版资料。iPhone 暂未开放下载。
 
-**Android 升级**时如果旧版提示保存失败，可用浏览器[下载完整 APK](https://github.com/xiaomamua/wisdom-lib/releases/download/v0.18.0/WisdomLib-Android-arm64.apk)。先备份资料，核对校验值后直接覆盖安装，无需卸载原稳定版。
+**Android 升级**时如果旧版提示保存失败，可用浏览器[下载完整 APK](https://github.com/xiaomamua/wisdom-lib/releases/download/v0.18.1/WisdomLib-Android-arm64.apk)。先备份资料，核对校验值后直接覆盖安装，无需卸载原稳定版。
 
-**使用 Gitee** 时，已安装的客户端可从「使用教程 → 关于与更新」选择 Gitee，自动合并并核验文件。手动下载需取同一行的所有分卷，按[分卷合并说明](https://gitee.com/muama/wisdom-lib/releases/tag/v0.18.0)操作，勿直接运行单个分卷。
+本版请先从 GitHub 下载完整安装包，Gitee 发行页提供版本说明。
 
-[安装与升级](https://xiaomamua.github.io/wisdom-lib/guide.html#install) · [下载 SHA256SUMS](https://github.com/xiaomamua/wisdom-lib/releases/download/v0.18.0/SHA256SUMS) · [本版发行说明](https://github.com/xiaomamua/wisdom-lib/releases/tag/v0.18.0)
+[安装与升级](https://xiaomamua.github.io/wisdom-lib/guide.html#install) · [下载 SHA256SUMS](https://github.com/xiaomamua/wisdom-lib/releases/download/v0.18.1/SHA256SUMS) · [本版发行说明](https://github.com/xiaomamua/wisdom-lib/releases/tag/v0.18.1)
 
 > 安装前请备份重要资料，并核对来源和完整文件的 SHA-256。macOS 包为本机签名，尚未经过 Apple 公证。Windows 安装程序尚无发布者签名。
 
@@ -34,13 +34,13 @@
 
 | 高级授权 | 有效期 | 单设备价格 |
 | --- | --- | --- |
-| 体验 | 7 天 | 免费 |
+| 体验 | 15 天 | 免费 |
 | 月度 | 1 个月 | ¥19 |
 | 季度 | 3 个月 | ¥49 |
 | 年度 | 12 个月 | ¥99 |
 | 买断 | 长期有效 | ¥199 |
 
-每份授权限一台设备，每台可体验一次。签发起算，续期保留剩余时间，不自动扣费。 买断码在绑定的设备上长期有效。自选 AI 服务和网盘的费用由相应服务商收取。
+每份授权限一台设备，每台可体验一次。有效期从签发时起算，以激活码为准。续期保留剩余时间，不自动扣费。 买断码在绑定的设备上长期有效。自选 AI 服务和网盘的费用由相应服务商收取。
 
 **离线激活**　打开「授权与价格」，选择方案并复制申请信息。请将所选方案和机器码私下发给作者，获取激活码。 收到激活码后回到本机粘贴验证。请勿在公开评论或 Issue 中发布机器码和激活码。
 
@@ -99,8 +99,8 @@
 
 ## 本版更新
 
-- 新增离线授权。未激活或到期后仍可在本机管理、浏览、搜索和导出素材。
-- 深度搜索、智能整理和智能体处理可申请 7 天体验，也可按月、按季、按年或买断。
-- 在「授权与价格」复制本机申请信息，私下联系作者获取激活码。无需注册或联网激活。
+- 高级功能免费体验延长至 15 天。请先升级再激活，已签发的体验码仍按原到期时间生效。
+- 在「授权与价格」中查看本次体验的实际天数和到期时间。
+- 在产品主页向下滚动，了解如何找回素材、加入项目并传到另一台设备。
 
 本仓库提供应用下载、说明、签名更新信息和静态页面。发行标签归档只包含发布说明与校验值。截图来自隔离测试库，照片使用 [Unsplash 样片](https://unsplash.com/license)。应用首次打开不会写入演示数据。

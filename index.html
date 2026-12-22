@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#020819">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#000000">
 <meta name="description" content="WisdomLib 是本地优先的智能素材库。按画面查找照片、文档、网页和 AI 对话，关联到项目。默认保存在本机，同一 Wi-Fi 直传，或手动同步到自己的网盘。">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
@@ -13,201 +13,497 @@
 <link rel="apple-touch-icon" href="./icon.png">
 <link rel="canonical" href="https://xiaomamua.github.io/wisdom-lib/">
 <link rel="preload" as="image" href="./alpine.jpg">
+<link rel="preload" as="image" href="./library.jpg">
 <meta property="og:url" content="https://xiaomamua.github.io/wisdom-lib/">
 <meta property="og:title" content="WisdomLib · 本地智能素材库">
 <meta property="og:description" content="用内容找回素材，把照片、文稿、网页和 AI 对话放进项目。默认保存在本机。">
 <meta property="og:image" content="https://xiaomamua.github.io/wisdom-lib/library.jpg">
 <style>
 :root{
-  --ink:#0a1529;--muted:#515e72;--blue:#075dcb;--line:#dbe1ec;--nav:64px;
-  --short:.18s;--normal:.36s;--long:.76s;--ease:cubic-bezier(.22,1,.36,1);
-  scroll-padding-top:calc(var(--nav) + 12px)
+  --nav:60px;--screen:calc(100vh - var(--nav));--screen:calc(100svh - var(--nav));
+  --blue:#006bda;--accent:#75c3ff;--paper:#f5f5f7;--ink:#17171a;--gray:#56565f;
+  --dim:#acadb6;--ease:cubic-bezier(.2,.7,.25,1);--gutter:clamp(22px,6vw,104px);
+  scroll-padding-top:var(--nav);color-scheme:dark;
 }
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3,figure,p,dl,dd{margin:0}h1,h2,h3{font-weight:680;line-height:1.2;letter-spacing:-.035em;text-wrap:balance}
-h2{font-size:clamp(36px,4vw,57px)}h3{font-size:22px}
-p,dd,figcaption{text-wrap:pretty}a{text-decoration:none;color:var(--blue);text-underline-offset:4px}
-a:hover{text-decoration:underline}a:focus-visible,input:focus-visible+label{outline:3px solid #2c89fe;outline-offset:5px}
-img{display:block;width:100%;height:auto}svg{flex-shrink:0;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;width:1.25em;height:1.25em}
-.hidden{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
-.skip:focus-visible{clip-path:none;width:auto;height:auto;position:fixed;z-index:22;top:8px;left:12px;padding:8px;color:white;background:var(--ink)}
-.wrap{width:min(89%,1180px);margin-inline:auto}.section{padding-block:clamp(70px,8.5vw,126px)}
-header{position:sticky;top:0;z-index:20;isolation:isolate;color:white;background:#030a1cee;border-bottom:1px solid #ffffff17;backdrop-filter:saturate(135%) blur(24px);-webkit-backdrop-filter:saturate(135%) blur(24px)}
-nav,.brand,.links,.actions,.btn,.version,.file,.mirrors,.foot-links,.privacy dt{display:flex;align-items:center}
-nav{height:var(--nav);justify-content:space-between;gap:20px}
-.brand{gap:10px;font-weight:650;font-size:21px;line-height:1.1;letter-spacing:-.035em;color:inherit}
-.brand img{width:33px;border-radius:23%;box-shadow:0 0 0 1px #d5e8ff29}
-.links{gap:clamp(20px,3.2vw,38px);font-size:14px;font-weight:500}
-.links a{color:#d1dbea;white-space:nowrap}.links a:hover{color:white}
-.links a:hover,.brand:hover,.btn:hover,.file:hover,.version:hover{text-decoration:none}
-.btn{display:inline-flex;justify-content:center;gap:9px;line-height:1.25;padding:0 24px;min-height:51px;border-radius:999px;background:#fff;color:#061831;box-shadow:0 5px 18px #0209181c;font-weight:600}
-.links .btn{min-height:34px;font-size:13px;padding-inline:17px;background:#eaf4ff;color:#09172b}
-.btn:hover,.links .btn:hover{background:#d8eeff;color:#000e21}
-.hero{--horizon:78%;position:relative;isolation:isolate;text-align:center;color:white;display:flow-root;background:#020819}
-.hero:after{content:"";position:absolute;z-index:-1;inset:var(--horizon) 0 0;background:#fff}
-.backdrop{position:absolute;z-index:-1;inset:0 0 auto;height:var(--horizon);background:#020819;overflow:hidden}
-.backdrop:before{content:"";position:absolute;inset:0;background:linear-gradient(#0208194a 0%,#02081908 64%,#04162d38),url('./alpine.jpg') center center /100% 100% no-repeat}
-.intro{padding-top:clamp(59px,5.6vw,88px);position:relative;z-index:1}
-.version{gap:10px;justify-content:center;width:max-content;max-width:100%;margin:auto;font-size:14px;color:#c1e7ff;letter-spacing:.04em}
-.version b{font:500 12px/1.45 ui-monospace,SFMono-Regular,monospace;color:#a8ddff;border:1px solid #99dbff45;background:#3371a623;padding:2px 8px;border-radius:6px}
-.version svg{margin-left:-6px;width:14px;height:14px}.version:hover{color:#fff}
-h1{margin:20px auto 19px;font-size:clamp(50px,6.2vw,90px);letter-spacing:-.055em;font-weight:700;line-height:1.21;text-indent:.35em}
-h1 span{background:linear-gradient(115deg,#ecfeff 5%,#8ce8ff 47%,#7bb7ff);background-clip:text;-webkit-background-clip:text;color:transparent}
-.intro p{margin:auto;max-width:670px;color:#d4e1f0;font-size:clamp(16px,1.42vw,21px);line-height:1.7}
-.intro p a{color:#fff}
-.intro p a,figcaption a,.copy p a{text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px}
-.intro p a:hover,figcaption a:hover,.copy p a:hover{text-decoration-thickness:2px}
-.actions{justify-content:center;gap:14px;margin:29px 0 14px;flex-wrap:wrap}
-.actions .ghost{background:#e8f6ff14;box-shadow:inset 0 0 0 1px #e7f4ff50;color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.actions .ghost:hover{background:#e8f6ff29}
-.platforms{font-size:13px;color:#d6e6fa;letter-spacing:.015em}
-.stage{position:relative;width:min(77%,1000px);margin:clamp(50px,4.4vw,74px) auto 0}
-.product{width:94%;margin-left:1%;border:1px solid #fff8;background:#c7efff2b;border-radius:clamp(13px,1.6vw,25px);padding:clamp(4px,.52vw,8px);box-shadow:inset 0 1px 2px #ffffff4a,0 30px 55px -28px #081d3e55,0 0 0 1px #001b4612;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.product a,.phone{display:block;position:relative}
-.product img{border-radius:clamp(8px,1.07vw,16px);box-shadow:0 0 0 1px #03162a45}
-.phone{position:absolute;width:21.4%;right:0;bottom:-1%;padding:clamp(3px,.46vw,7px);border-radius:18%/8.4%;background:#0a111d;box-shadow:0 23px 45px -12px #06193880,0 0 0 1px #091327,0 0 0 2px #9baac0,inset 0 0 0 1.3px #5b6577}
-.phone img{border-radius:15.6%/7.4%}
-.kicker{font-size:15px;font-weight:640;color:var(--blue);margin-bottom:13px;letter-spacing:.06em}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:26px;margin-bottom:50px}
-.section-head a{flex-shrink:0;padding-block:6px}
-.tour{display:grid;grid-template-columns:minmax(0,30fr) minmax(0,64fr);column-gap:6%;align-items:center;position:relative}
-.tour label{display:block;position:relative;color:var(--muted);cursor:pointer;padding:20px 0 20px 23px;line-height:1.5;border-left:2px solid var(--line)}
-.tour label:before{position:absolute;inset:0 auto 0 -2px;content:"";width:3px;background:#1873e6;opacity:0}
-.tour b{display:block;font-size:clamp(17px,1.6vw,21px);font-weight:620;letter-spacing:-.02em}
-.tour label:hover b,.tour input:checked+label b{color:var(--ink)}
-.tour small{display:block;font-size:15px;line-height:1.7;margin-top:6px;color:var(--muted)}
-.tour input:checked+label:before{opacity:1}
-.tour b svg{margin-right:11px;vertical-align:-.23em;width:1.15em}
-.tour input:checked+label svg{color:var(--blue)}
-.tour figure{grid-area:1/2/5/3;align-self:center;display:none}
-.tour figure>a,.privacy figure>a{display:block}
-.tour img,.privacy figure img{border-radius:14px;box-shadow:0 20px 55px -16px #142f5b36,0 0 0 1px #2236551f}
-#search:checked~.search,#project:checked~.project,#guide:checked~.guide,#tray:checked~.tray{display:block}
-figcaption{color:var(--muted);font-size:14px;text-align:center;margin-top:21px}
-.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6%;border-top:1px solid var(--line);padding-top:56px;margin-top:80px}
-.features svg{color:var(--blue);width:30px;height:30px;margin-bottom:19px;stroke-width:1.6}
-.features p{margin:12px 0 10px;color:var(--muted)}.features a{font-size:15px}
-.privacy{background:linear-gradient(125deg,#eef5fb,#f5f8fb 66%,#f2f5fa)}
-.privacy .wrap{display:grid;grid-template-columns:minmax(0,53fr) minmax(0,39fr);gap:8%;align-items:center}
-.privacy h2{font-size:clamp(33px,3.55vw,50px)}.privacy h2 span{display:block;color:#1762b5}
-.privacy .copy{grid-area:1/2}.privacy figure{grid-area:1/1}
-.privacy dl{margin:28px 0 18px}.privacy dt{gap:10px;font-size:18px;font-weight:650;margin-top:19px}
-.privacy dt svg{color:#1968b9}.privacy dd{margin:4px 0 0 33px;color:var(--muted);font-size:15px}
-.privacy .fine{font-size:14px;line-height:1.7;color:var(--muted);margin:8px 0 0 33px}
-.privacy img{width:100%}
-.price-link{display:inline-block;margin-top:8px;color:#cee4ff;font-size:14px}
+body,h1,h2,h3,p,dl,dd,figure{margin:0}
+body{
+  background:#000;color:var(--paper);font:17px/1.62 -apple-system,BlinkMacSystemFont,
+  "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;overflow-wrap:break-word;
+}
+.wrap{width:min(calc(100% - 2 * var(--gutter)),1152px);margin-inline:auto}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:.2em}
+a,summary,label{touch-action:manipulation}
+:focus-visible{outline:3px solid #237ae1;outline-offset:5px}
+img{display:block;width:100%;height:auto}
+svg{display:inline-block;width:1.25em;height:1.25em;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hidden{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
+.skip:focus-visible{position:fixed;left:14px;top:12px;z-index:120;clip-path:none;width:auto;height:auto;padding:9px 24px;background:#fff;color:#000;border-radius:30px}
+header{position:sticky;top:0;z-index:50;background:#000c;border-bottom:1px solid #ffffff21;-webkit-backdrop-filter:blur(22px) saturate(155%);backdrop-filter:blur(22px) saturate(155%)}
+nav,.brand,.links,.btn,.explore,.actions,.more{display:flex;align-items:center}
+nav{height:calc(var(--nav) - 1px);justify-content:space-between;gap:10px}
+.brand{min-height:44px;gap:9px;font-size:22px;font-weight:650;letter-spacing:-.035em}
+.brand img{width:32px;height:32px}
+.links{font-size:13px;gap:clamp(18px,2.2vw,38px);color:#d8d8df}
+.links a,.brand{white-space:nowrap}
+.links a:not(.btn){display:flex;align-items:center;min-height:44px}
+.links a:hover,.brand:hover,.btn:hover,.explore:hover,.more:hover{text-decoration:none;color:white}
+.btn{display:inline-flex;justify-content:center;background:var(--blue);border-radius:999px;color:#fff;min-height:48px;padding:0 27px;font-weight:550}
+.links .btn{position:relative;font-size:13px;min-height:31px;padding:0 18px}
+.links .btn:after{content:"";position:absolute;inset:-7px 0}
+.btn:hover{background:#0071e3}
+.compact{display:none}
+.section{padding-block:clamp(84px,10vw,158px)}
+.kicker{color:var(--accent);font-size:clamp(17px,1.45vw,22px);font-weight:600;line-height:1.4;margin-bottom:16px}
+h1,h2,h3{line-height:1.14;letter-spacing:-.035em;font-weight:670;text-wrap:balance}
+h2{font-size:clamp(40px,4.7vw,72px)}
+h2 span{display:inline-block}
+
+/* Five prints from the reviewed library screenshot, framing the original lake cover. */
+.film{
+  --art:min(84vw,124vh,1370px);--art:min(84vw,124svh,1370px);
+  --center:.4125;--focus:calc(var(--center)*100%);--round:calc(var(--art)*.02);--fw:calc(var(--art) * .35);--fh:calc(var(--art) * .217);
+  position:relative;isolation:isolate;background:#000
+}
+.opening,.discovery{position:relative;min-height:max(680px,var(--screen));overflow:clip}
+.opening{isolation:isolate;background:radial-gradient(ellipse 46% 34% at 50% 44%,#083974 0,#031831 45%,transparent 100%)}
+.fan,.lake{position:absolute;top:var(--focus);left:50%;transform:translate(-50%,-50%)}
+.fan{--depth:.428;width:var(--art);height:calc(var(--art) * var(--depth));pointer-events:none}
+.fan:before{content:"";position:absolute;inset:71% 2% 3%;background:radial-gradient(closest-side,#1d65b070,transparent);filter:blur(12px)}
+.wordmark{
+  position:absolute;bottom:65.8%;inset-inline:0;text-align:center;line-height:1.05;
+  font-size:calc(var(--art) * .158);font-weight:730;letter-spacing:-.057em;
+  padding-right:.06em;background:linear-gradient(181deg,#fff 8%,#d4efff 38%,#7bc7ff 62%,#2565bc 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.print,.lake,.sample{overflow:hidden;box-shadow:0 15px 46px #0009,0 2px 5px #0005}
+.print:after,.lake:after,.sample:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff4f,inset 0 1px 1px #fffc}
+.print,.sample{background-image:url('./library.jpg');background-size:551% auto;background-repeat:no-repeat}
+.print{position:absolute;aspect-ratio:1.21;top:50%;left:50%;width:22%;border-radius:calc(var(--art) * .016);background-color:#0f1e2f;transform:translate(-50%,-50%) translate(calc((var(--x) - .5)*var(--art)),calc((var(--y) - .5)*var(--depth)*var(--art))) rotate(var(--angle))}
+.stars{background-position:71.5% 22.2%}
+.dawn{background-position:23% 22.2%}
+.tide{background-position:71.5% 54.3%}
+.coast{background-position:23% 86.4%}
+.far{width:20%;--y:.61;filter:brightness(.88)}
+.far.left{--x:.115;--angle:-13deg}
+.far.right{--x:.885;--angle:13deg}
+.near{width:25%;--y:.545}
+.near.left{--x:.265;--angle:-7deg}
+.near.right{--x:.735;--angle:7deg}
+.lake{
+  width:var(--fw);height:var(--fh);border-radius:var(--round);
+  background:#001638 url('./alpine.jpg') center 70%/cover no-repeat;
+  box-shadow:0 18px 50px #0009,0 3px 8px #0008,0 -2px 18px #8bbcff40;
+}
+.lake:after{box-shadow:inset 0 0 0 1px #ccf1ffab,inset 0 2px 1px #fff9,inset 0 0 25px #36b0ff18}
+.promise{position:absolute;top:79%;left:0;right:0;transform:translateY(-50%);text-align:center;padding-inline:16px}
+h1{font-size:clamp(42px,min(4.6vw,7.2svh),82px);line-height:1.2}
+h1 span,.show-title h2 span{background:linear-gradient(110deg,#9be6ff,#67aaff 90%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.promise p,.show-title p,.find-copy p{font-weight:450;font-size:clamp(17px,1.38vw,22px);line-height:1.55;text-wrap:pretty}
+.promise p{margin-top:13px;color:#c4c6cf}
+.actions{justify-content:center;gap:28px;margin:clamp(18px,3vh,36px) 0 12px}
+.explore,.more{display:inline-flex;color:var(--accent);min-height:44px;gap:6px}
+.explore svg,.more svg{width:1.06em;stroke-width:2.1}
+.price-link{display:inline-block;position:relative;color:var(--dim);font-size:13px;line-height:1.55}
+.price-link:after{content:"";position:absolute;inset:-6px 0 -12px}
+#story{position:absolute;bottom:0;height:max(680px,var(--screen));width:1px;pointer-events:none}
+
+/* Without a view timeline the search story is an ordinary second section. */
+.discovery{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(30px,6svh,78px);
+  background:linear-gradient(#0006,transparent 55%,#0008),#001637 url('./alpine.jpg') center 70%/cover no-repeat;
+  text-align:center;padding:50px 16px;
+}
+.find-copy{text-shadow:0 3px 30px #00142d}
+.find-copy h2{font-size:clamp(58px,min(7.6vw,10svh),130px);letter-spacing:-.04em;line-height:1.08}
+.find-copy p{margin-top:21px;color:#e3efff}
+.results{width:min(49vw,590px);min-width:min(100%,420px)}
+.example,.matches{background:#07101d9c;-webkit-backdrop-filter:blur(28px) saturate(140%);backdrop-filter:blur(28px) saturate(140%);border:1px solid #ffffff40;box-shadow:inset 0 1px #ffffff24,0 10px 40px #00132754}
+.example{display:flex;align-items:center;gap:12px;border-radius:16px;padding:13px 19px;text-align:left;font-size:21px;line-height:1.3}
+.example svg{color:#a9dbff;width:22px}
+.example span{margin-left:auto;font-size:13px;color:#d6ecff}
+.matches{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-radius:18px;margin-top:10px;padding:12px 12px 10px;font-size:14px;font-weight:500}
+.sample{position:relative;width:100%;aspect-ratio:1.21;border-radius:10px;box-shadow:none;margin-bottom:7px}
+
+/* A wide desktop canvas with a separate, foreground phone. */
+.showcase{
+  text-align:center;background:radial-gradient(ellipse 61% 45% at 54% 65%,#133969 0%,#050e1f 58%,#000 100%);
+  overflow:clip
+}
+.show-title p{color:var(--dim);margin-top:24px}
+.devices{position:relative;width:min(100%,1090px);margin:clamp(54px,6vw,86px) auto clamp(36px,5vw,70px);padding-bottom:3%;perspective:1600px}
+.devices a{
+  display:block;overflow:hidden;outline-offset:8px;border:1px solid #ffffff69;
+  background:linear-gradient(132deg,#43454a,#17191e 35%,#090a0b);box-shadow:0 30px 80px #0008,0 5px 16px #0008;
+}
+.workstation{width:92%;border-radius:clamp(10px,2vw,25px);padding:clamp(4px,.75vw,10px);transform-origin:50% 100%}
+.workstation img{border-radius:clamp(6px,1.3vw,16px)}
+.devices .handset{position:absolute;right:0;bottom:0;width:22%;padding:.64%;border-radius:14%/6.8%;box-shadow:0 28px 64px #000b,0 4px 16px #0008}
+.handset img{border-radius:12%/6%}
+.more{font-weight:500}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:22px;margin-bottom:clamp(30px,4.4vw,66px)}
+.section-head a,.features a,.tour figcaption a,.privacy a:not(:has(img)),.detail a,.mirrors a{color:var(--accent);font-size:16px;font-weight:500}
+.section-head a{flex-shrink:0;margin-bottom:4px}
+#tour{--accent:#71bcff;border-top:1px solid #ffffff24}
+.tour{display:grid;position:relative;grid-template-columns:minmax(254px,27%) minmax(0,1fr);column-gap:clamp(30px,5vw,72px);grid-template-rows:1fr auto auto 1fr;align-items:center}
+.tour label{display:block;grid-column:1;cursor:pointer;border-bottom:1px solid #ffffff2e;padding:clamp(17px,1.8vw,29px) 0}
+.tour label:first-of-type{align-self:end}
+.tour label:last-of-type{align-self:start;border-bottom:0}
+.tour label b{display:flex;align-items:center;gap:12px;color:#b7b8c2;font-size:clamp(18px,1.6vw,23px);line-height:1.3;letter-spacing:-.015em}
+.tour label svg{width:1.12em}
+.tour label b:after{margin-left:auto;content:"+";font-weight:400;color:#b8b8c0}
+.tour label small{display:none;font-size:16px;color:#c6c6ce;line-height:1.62;margin-top:12px}
+.tour label:hover b,.tour input:checked+label b{color:white}
+.tour input:checked+label svg{color:var(--accent)}
+.tour input:checked+label b:after{content:"−";color:var(--accent)}
+.tour input:checked+label small{display:block}
+.tour input:focus-visible+label{outline:3px solid var(--accent);outline-offset:4px;border-radius:6px}
+.tour figure{display:none;grid-area:1/2/5/3;min-width:0}
+#search:checked~.search,#tray:checked~.tray,#project:checked~.project,#guide:checked~.guide{display:block}
+figure>a{display:block;cursor:zoom-in;border-radius:clamp(9px,1.3vw,18px);overflow:hidden}
+figure img{aspect-ratio:1960/1290;object-fit:cover;background:#18181c}
+figcaption{font-size:14px;text-align:center;line-height:1.6;margin:18px 0 0;color:var(--dim)}
+.tour figcaption a{display:inline-block;font-size:inherit}
+.features{margin-top:clamp(64px,9vw,128px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+.features>div{border-top:1px solid #ffffff30;padding-top:36px}
+.features svg{color:var(--accent);width:32px;height:32px;stroke-width:1.5}
+.features h3,.license-steps h3{margin:14px 0;font-size:clamp(21px,1.8vw,27px);line-height:1.4}
+.features p{color:var(--dim);font-size:16px;margin-bottom:16px}
+.privacy{--dim:var(--gray);--accent:#0063c8;background:#f5f5f7;color:var(--ink);overflow:clip}
+.privacy>.wrap{display:grid;grid-template-columns:38% 56%;justify-content:space-between;align-items:center}
+.privacy h2 span{display:block;color:#64646b}
+.privacy dl{margin-top:42px}
+.privacy dt{font-size:clamp(17px,1.4vw,20px);font-weight:610;line-height:1.5;display:flex;gap:10px;align-items:center}
+.privacy dt svg{color:var(--accent);width:23px;height:23px}
+.privacy dd,.fine{margin:6px 0 22px 33px;font-size:16px;line-height:1.6;color:var(--gray)}
+.privacy .fine,.privacy .fine a{font-size:14px;margin-bottom:0}
+.privacy figure img{aspect-ratio:2180/1400}
+.privacy figure>a{box-shadow:0 16px 64px #16284314,0 2px 10px #1628430c}
+.privacy figcaption{margin-top:24px}
+.privacy figcaption a{font-size:inherit}
+.pricing{--accent:#0061bd;--line:#d8d9df;color:var(--ink);background:#fff}
+.pricing h2{font-size:clamp(36px,4.1vw,62px)}
 .pricing .section-head{margin-bottom:24px}
-.pricing h2{font-size:clamp(32px,3.5vw,49px)}
-.offer>p,.license-steps p{color:var(--muted)}
-.offer .baseline{font-size:19px;font-weight:560;color:var(--ink);margin-bottom:4px}
-.rates{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:32px 0;margin:38px 0 45px;background:linear-gradient(112deg,#eef6ff 0%,#f7f9fc 48%,#f1f4fd);border-radius:26px;border:1px solid #dfe9f4}
-.rate{padding:0 12px;text-align:center;min-width:0}
-.rate+.rate{border-left:1px solid #cfdbee}
-.rate dt{font-weight:560;letter-spacing:.04em}
-.rate strong{display:block;font-weight:640;font-size:clamp(31px,3.22vw,46px);letter-spacing:-.04em;line-height:1.3;margin:9px 0 4px;font-variant-numeric:tabular-nums}
-.rate span{color:var(--muted);font-size:14px}
-.rate-trial strong{color:var(--blue)}
-.license-steps{display:grid;grid-template-columns:1fr 1fr;gap:10%;align-items:start}
-.license-steps h3{font-size:24px;letter-spacing:-.02em}
-.license-steps p{font-size:15px;margin-top:12px}
-.license-faq{border-top:1px solid var(--line)}
+.offer{color:var(--gray)}
+.baseline{font-weight:550;color:var(--ink);font-size:clamp(18px,1.55vw,24px);margin-bottom:5px}
+.rates{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-block:clamp(34px,4.5vw,72px);margin-block:clamp(36px,4.5vw,72px);border-block:1px solid var(--line);text-align:center}
+.rate+.rate{border-left:1px solid var(--line)}
+.rate dt{font-size:17px;font-weight:500}
+.rate dd span{display:block;font-size:15px}
+.rate strong{display:block;font-size:clamp(30px,3.3vw,50px);font-weight:630;line-height:1.2;letter-spacing:-.04em;color:var(--ink);margin:14px 0 10px}
+.rate-trial strong{color:#0066c5}
+.license-steps{display:grid;grid-template-columns:1fr 1fr;gap:10%;font-size:16px}
+.license-steps h3{color:var(--ink);margin-top:0}
+.license-steps p+p{margin-top:12px}
 .license-faq details{border-bottom:1px solid var(--line)}
-.license-faq summary{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:560;cursor:pointer;list-style:none;padding:15px 0}
+.license-faq summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;font-weight:570;color:var(--ink);line-height:1.45;padding:19px 0}
 .license-faq summary::-webkit-details-marker{display:none}
-.license-faq summary:after{content:"+";font-size:24px;color:var(--blue);line-height:1}
-.license-faq details[open] summary:after{content:"−"}
-.license-faq summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.license-faq summary:hover{color:var(--blue)}
-.license-faq p{margin:0 24px 19px 0}
-@media(max-width:760px){
-  .license-steps{grid-template-columns:1fr;gap:24px}
-  .offer .baseline{font-size:17px}
-  .rates{display:block;padding:6px 18px;border-radius:18px;margin:23px 0 31px}
-  .rate{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
-  .rate+.rate{border-left:0;border-top:1px solid #d6e2f0}
-  .rate dd{display:flex;align-items:center;flex-direction:row-reverse;gap:14px}
-  .rate strong{margin:0;font-size:24px;min-width:62px;text-align:right}
-  .rate span{font-size:13px}
+.license-faq summary:after{content:"";width:9px;height:9px;flex:none;border:solid var(--gray);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-5px 6px 0 0}
+.license-faq [open] summary:after{transform:rotate(225deg);margin-top:5px}
+.license-faq p{padding:0 24px 20px 0}
+.download{text-align:center;background:radial-gradient(ellipse 60% 66% at 50% 0,#0e2d56,transparent)}
+.appmark{width:82px;height:82px;margin:0 auto 21px;border-radius:23%;box-shadow:0 6px 24px #0006,inset 0 0 0 2px #ffffff53}
+.download .kicker{font-size:15px;letter-spacing:.03em}
+.download h2{letter-spacing:-.045em}
+.detail{color:#c5c6ce;margin-top:18px}
+.files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;text-align:left;margin:52px auto 30px;max-width:1024px}
+.file{padding:clamp(23px,2.3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:10px;background:#131316;border:1px solid #ffffff27;border-radius:22px}
+.file strong{display:block;font-weight:620;font-size:clamp(21px,2vw,28px);line-height:1.25;letter-spacing:-.025em}
+.file span{display:block;color:#babbc4;font-size:14px;line-height:1.5;margin-top:7px}
+.file svg{width:26px;height:26px;color:var(--accent)}
+.file:hover{text-decoration:none;border-color:#79c8ff;background:#101e31}
+.mirrors,.foot-links{display:flex;justify-content:center;flex-wrap:wrap;column-gap:30px;row-gap:8px}
+.facts{max-width:760px;margin:23px auto 0;color:var(--dim);font-size:14px;line-height:1.8;text-wrap:pretty}
+footer{color:var(--dim);font-size:13px;padding:25px 0 38px;border-top:1px solid #ffffff24}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px}
+footer a{color:#dddde2}
+.foot-links{gap:18px}
+@media(pointer:coarse){
+  .mirrors a,.foot-links a,.features a,.section-head>a{display:inline-flex;align-items:center;min-height:44px}
+  .mirrors{row-gap:0}
 }
-.download{text-align:center;background:linear-gradient(180deg,#f6f9fd,#fff)}
-.appmark{width:76px;margin:0 auto 24px;border-radius:22%;box-shadow:0 12px 25px -8px #263f6e55,0 2px 6px #1b386522}
-.download .detail{margin:18px auto 0;color:var(--muted);font-size:17px;max-width:680px}
-.files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:42px auto 24px;max-width:1050px}
-.file{text-align:left;color:var(--ink);padding:24px 22px;gap:8px;border-radius:19px;box-shadow:inset 0 0 0 1px #d8e1ed;background:linear-gradient(158deg,#ffffff,#f3f7fb)}
-.file span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
-.file strong{font-size:21px}.file svg{margin-left:auto;padding:9px;width:39px;height:39px;color:white;border-radius:50%;background:#0766d8}
-.file:hover{background:#eff6ff;box-shadow:inset 0 0 0 1px #a4cdff;color:#075bc1}
-.mirrors{justify-content:center;gap:9px 25px;font-size:15px;flex-wrap:wrap}.facts{font-size:14px;max-width:730px;color:var(--muted);margin:26px auto 0}
-footer{background:#f5f7fa;color:var(--muted);font-size:13px;padding-block:32px}
-footer .wrap,.foot-links{display:flex;align-items:center;justify-content:space-between;gap:10px 23px;flex-wrap:wrap}
-footer a{color:inherit}.foot-links{font-size:14px}.foot-links a:hover{color:var(--blue)}
-@media(max-width:1000px){
-  .tour{grid-template-columns:minmax(0,36fr) minmax(0,60fr);column-gap:4%}.tour label{padding:12px 0 12px 15px}.tour small{font-size:14px}
-  .files{gap:10px}.file{padding:18px 15px}.file span{font-size:13px}.file svg{width:33px;height:33px;padding:7px}
-  .privacy .wrap{grid-template-columns:1fr 1fr;gap:4%}
-  .features{gap:4%}.stage{width:86%}.intro{padding-top:64px}.hero{--horizon:80%}
+@media(max-width:980px){
+  .tour{column-gap:26px;grid-template-columns:232px minmax(0,1fr)}
+  .tour label{padding:17px 0}
+  .tour label small{font-size:15px}
+  .privacy>.wrap{grid-template-columns:43% 52%}
+  .file{padding:21px 16px}
+  .file span{font-size:13px}
+  .file svg{width:20px}
+  .license-steps{gap:6%}
 }
-@media(max-width:760px){
-  :root{--nav:57px}.wrap{max-width:580px}.links{gap:18px}.links .desktop{display:none}.links .btn{padding:0 14px}
-  .brand{font-size:19px;gap:7px}.brand img{width:29px}
-  h1{font-size:clamp(34px,7.75vw,52px);margin:17px auto 14px}.version{font-size:13px}
-  .intro p{max-width:500px;font-size:16px;line-height:1.65}.intro{padding-top:56px}
-  .hero{--horizon:82%}.backdrop:before{background-size:auto,100% auto;background-repeat:no-repeat;background-position:center,center bottom}
-  .actions{gap:12px;margin:24px 0 12px}.actions a{padding-inline:18px;font-size:15px;min-height:47px;gap:6px}
-  .stage{width:89%;margin-top:50px}.product{margin-left:0;width:94%}.phone{bottom:-2%;width:23.5%}
-  .section-head{display:block;margin-bottom:24px}.section-head a{display:inline-block;margin-top:7px;font-size:14px}
-  h2{font-size:clamp(31px,6.3vw,40px)}.kicker{margin-bottom:8px;font-size:14px}
-  .tour{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
-  .tour label{text-align:center;padding:0 0 12px;border-bottom:2px solid var(--line);border-left:0}
-  .tour label:before{inset:auto 0 -2px 0;height:3px;width:100%}
-  .tour b{font-size:15px}.tour label small{display:none}.tour b svg{display:block;width:21px;height:21px;margin:0 auto 7px}
-  .tour figure{grid-area:2/1/3/5;margin-top:24px}.tour img,.privacy figure img{border-radius:9px}figcaption{margin-top:14px;text-align:left}
-  .features{display:block;margin-top:42px;padding-top:34px}.features>div+div{margin-top:26px}
-  .features svg{width:24px;height:24px;margin:0 13px 0 0;vertical-align:-5px}.features h3{display:inline;font-size:19px}
-  .features p{margin:7px 0 4px}.features p,.features a{font-size:15px}
-  .privacy .wrap{display:block}.privacy h2 span{display:inline}.privacy figure{margin-top:32px}.privacy .fine{margin:14px 0 0}
-  .download .detail{font-size:15px}.appmark{width:62px;margin-bottom:18px}
-  .files{display:block;margin:28px auto 22px}.file{padding:16px 20px;border-radius:16px}.file+.file{margin-top:10px}
-  .file strong{font-size:19px}.file svg{height:38px;width:38px;padding:9px}.file span{font-size:14px}
-  .mirrors{font-size:14px;gap:8px 15px}.facts{font-size:13px}footer .wrap{flex-direction:column-reverse;align-items:flex-start}
+@media(max-width:800px){
+  .section{padding-block:82px}
+  .show-title h2 span,.privacy h2 span{display:block}
+  .show-title p,.offer{font-size:16px}
+  .devices{width:100%;margin:40px auto 28px}
+  .devices .handset{width:25%}
+  .privacy>.wrap,.license-steps{display:block}
+  .tour{display:grid;grid-template-rows:auto auto auto;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+  .tour label,.tour label:last-of-type,.tour label:first-of-type{grid-row:1;grid-column:auto;border:none;padding:0;align-self:stretch}
+  .tour label b{font-size:15px;gap:7px;justify-content:center;border-bottom:2px solid #ffffff3d;padding:16px 0}
+  .tour input:checked+label b{border-color:var(--accent)}
+  .tour label b:after,.tour input:checked+label b:after,.tour input:checked+label small{display:none}
+  .tour figure{grid-area:2/1/3/5;margin-top:27px}
+  .privacy figure{margin-top:44px}
+  .features{gap:26px}
+  .features h3{font-size:19px}
+  .features p,.license-steps{font-size:15px}
+  .license-steps{padding-bottom:8px}
+  .license-faq{margin-top:16px}
+  .files{display:flex;flex-direction:column;max-width:470px;gap:12px;margin:36px auto 22px}
+  .file{padding:21px 24px;border-radius:18px}
+  .file span{margin-top:4px}
+  .file svg{width:22px}
 }
-@media(max-width:520px){
-  .hero{--horizon:87%}.intro{padding-top:46px}.intro p{max-width:355px;font-size:15px}.intro p{font-size:clamp(13px,4vw,15px)}
-  h1{font-size:clamp(38px,10.7vw,53px);letter-spacing:-.048em;text-indent:.8em;margin-block:16px}h1 span{display:block}
-  .stage{margin-top:71px;width:91%}.product{border-radius:10px;padding:3px}.product img{border-radius:7px}
-  .platforms{font-size:12px}.backdrop:before{background-image:linear-gradient(#020819 28%,#02081936 65%,#02081905 85%),url(./alpine.jpg);background-size:auto,100% auto;background-position:center,center calc(100% - 54px)}
-  .tour b{font-size:14px}.section{padding-block:58px}
+@media(max-width:680px){
+  .section{padding-block:70px}
+  .section-head{display:block;margin-bottom:22px}
+  .section-head>a{display:inline-block;margin-top:14px}
+  .section-head a,.features a,.privacy a,.detail,.detail a,.mirrors a{font-size:15px}
+  .kicker{font-size:16px;margin-bottom:12px}
+  .show-title p{font-size:15px;margin-top:19px}
+  .tour label b{font-size:14px;letter-spacing:-.035em}
+  .tour label svg{display:none}
+  .features{display:block;margin-top:42px}
+  .features>div{padding:24px 0 28px}
+  .features>div:last-child{padding-bottom:0}
+  .features h3{font-size:21px;display:inline;margin-left:9px}
+  .features svg{width:24px;height:24px;vertical-align:-5px}
+  .features p{margin:11px 0}
+  .privacy dl{margin-top:30px}
+  .privacy dd,.privacy .fine,.pricing .offer{font-size:15px}
+  .privacy .fine,.privacy .fine a{font-size:13px}
+  .rates{display:block;text-align:left;padding:12px 0;margin:32px 0}
+  .rate,.rate dd{display:flex;align-items:center;gap:10px}
+  .rate{padding:18px 0}
+  .rate+.rate{border-top:1px solid #eee;border-left:0}
+  .rate dd{flex:1;justify-content:space-between}
+  .rate dt{color:var(--ink);font-size:16px;width:3em;font-weight:600}
+  .rate strong{font-size:25px;margin:0;order:2}
+  .mirrors{column-gap:20px}
+  .appmark{width:65px;height:65px}
+  .download h2{font-size:clamp(32px,8vw,48px)}
+  .facts{font-size:13px;text-align:left}
 }
-@media(max-width:370px){
-  nav{gap:6px}.links{font-size:13px;gap:12px}.brand{font-size:17px}.brand img{width:26px}.links .btn{padding:0 10px}
-  .actions{gap:9px}.actions a{font-size:14px;padding-inline:12px}
-  .stage{margin-top:61px}.tour b{font-size:13px}.foot-links{gap:14px}
+@media(max-width:430px){
+  .show-title p br{display:none}
+  h2{font-size:clamp(29px,8.6vw,38px)}
+  .pricing h2{font-size:clamp(29px,8.5vw,39px)}
+  .tour label b{font-size:clamp(12px,3.4vw,14px)}
+  .mirrors{justify-content:start;gap:12px 18px}
+  .foot-links{font-size:12px}
+}
+
+/* The folder is decorative. Its three sheets share the screenshot crops with the hero. */
+.bundle{position:relative;background:radial-gradient(ellipse 40% 44% at 70% 55%,#061934,transparent 92%)}
+.bundle-stage{display:grid;align-items:center;overflow:clip;padding-block:clamp(76px,8vw,128px)}
+.project-story{display:grid;align-items:center;grid-template-columns:44% 54%;justify-content:space-between}
+.project-copy h2{font-size:clamp(36px,4.45vw,68px);line-height:1.18;letter-spacing:-.04em}
+.project-copy p{font-size:clamp(17px,1.4vw,21px);color:#bcbec6;font-weight:450;margin:24px 0 14px;max-width:22em;text-wrap:pretty}
+.folio{position:relative;isolation:isolate;container-type:inline-size;aspect-ratio:1.23}
+.folder-back,.folder-front{position:absolute;inset-inline:11%;border-radius:6cqw;box-shadow:0 1px 1px #def9ffbd inset,0 -2px 3px #ffffff82 inset,0 28px 80px #0068ff33}
+.folder-back{inset-block:33% 4%;background:linear-gradient(104deg,#247dcf,#2d67e5 42%,#2548a9);border-top-left-radius:2cqw}
+.folder-back:before{content:"";position:absolute;left:0;top:-5.6cqw;width:46%;height:8cqw;z-index:-1;background:linear-gradient(110deg,#69ccff,#1d5bd6);box-shadow:inset 0 2px 2px #fff8;border-radius:4cqw 4cqw 0 0;transform:skew(35deg);transform-origin:left bottom}
+.paper{
+  position:absolute;top:11%;width:34%;aspect-ratio:.845;border-radius:2.4cqw;box-shadow:inset 0 0 0 1px #fff9,0 9px 25px #0005;
+  transform-origin:50% 95%;background:#e9f3ff;padding:.7%;transform:rotate(var(--rest))
+}
+.paper .sample{height:100%;border-radius:1.9cqw;margin:0;background-size:805% auto}
+.night{left:19%;--rest:-13deg;--dx:-13%;--dy:-28%;--angle:-20deg}
+.night .sample{background-position:69.7% 22.4%}
+.sun{left:47%;--rest:13deg;--dx:13%;--dy:-32%;--angle:20deg}
+.sun .sample{background-position:25.5% 22.4%}
+.notes{z-index:1;left:33%;top:4%;--rest:-1deg;--dx:0%;--dy:-43%;--angle:-6deg;background:linear-gradient(120deg,#fff,#c4e2ff);color:#122b51;padding:4.2%;font-size:2.5cqw;line-height:2}
+.notes b{display:block;font-size:3.1cqw;line-height:1.4;letter-spacing:-.025em;margin-bottom:1.8cqw}
+.notes span{display:flex;gap:1.4cqw;align-items:center;white-space:nowrap;font-weight:500;color:#3c5271}
+.notes span:before{content:"";border:.21cqw solid #5174a1;width:1.65cqw;height:1.65cqw;border-radius:.55cqw}
+.folder-front{
+  z-index:2;top:46%;bottom:3.5%;left:9.5%;right:9.5%;display:flex;gap:1.6cqw;align-items:flex-end;padding:0 0 5.8% 6%;
+  font-size:3.8cqw;line-height:1.24;font-weight:600;color:#fff;letter-spacing:-.01em;
+  background:linear-gradient(157deg,#9ceaff7a 0%,#2f9bf5af 24%,#0c63ecde 64%,#103ccbee);
+  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  box-shadow:0 0 0 .16cqw #a6cfffba inset,0 .32cqw .13cqw #f6feffdb inset,0 -.45cqw .8cqw #319effbd inset,0 2cqw 8cqw #00174366;
+}
+.folder-front:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(161deg,#fff2 3%,#fff1 40%,transparent 40.3%)}
+@media(max-width:800px){
+  .bundle{background:radial-gradient(ellipse 60% 46% at 55% 69%,#061d40,transparent)}
+  .project-story{display:flex;align-items:center;flex-direction:column;text-align:center;gap:32px}
+  .project-copy h2{font-size:clamp(34px,8.6vw,54px)}
+  .project-copy p{font-size:16px;max-width:26em;margin:18px auto 6px}
+  .folio{width:min(88%,440px)}
+  .bundle-stage{padding-block:44px 94px}
+}
+@media(prefers-reduced-motion:no-preference) and (min-height:740px){
+  @supports (animation-timeline:view()) and (animation-range:contain 0% contain 100%){
+    .bundle{min-height:calc(var(--screen) + 54svh);view-timeline:--collect block;view-timeline-inset:var(--nav) 0px}
+    .bundle-stage{position:sticky;top:var(--nav);min-height:var(--screen);padding-block:20px}
+    @keyframes file-away{
+      from{transform:translate(var(--dx),var(--dy)) rotate(var(--angle))}
+      60%{transform:rotate(var(--rest))}
+      to{transform:translateY(25%) rotate(calc(var(--rest) * .45))}
+    }
+    @keyframes settle{from{transform:translateY(9%) scale(.95)}to{transform:none}}
+    .paper{animation:file-away cubic-bezier(.26,.02,.34,1) both;animation-timeline:--collect;animation-range:entry 73% contain 68%}
+    .sun{animation-range:entry 80% contain 77%}
+    .notes{animation-range:entry 90% contain 85%}
+    .folder-front{animation:settle linear both;animation-timeline:--collect;animation-range:entry 90% contain 85%}
+    @media(max-width:800px){
+      .project-story{gap:min(10svh,80px)}
+      .folio{width:min(85%,43svh,440px)}
+      .paper{--dy:-16%}
+      .project-copy h2{font-size:clamp(34px,5.2svh,49px)}
+    }
+  }
+}
+
+@media(max-width:800px){
+  :root{--nav:55px;--gutter:clamp(18px,5vw,36px)}
+  .desktop{display:none!important}
+  .brand{font-size:19px;gap:7px}
+  .brand img{width:29px;height:29px}
+  .links{gap:clamp(14px,4.6vw,24px)}
+  .links .btn{min-height:36px;padding:0 18px}
+  .film{--art:min(95vw,110svh);--center:.42}
+  .promise{top:76%}
+  .promise p{font-size:16px}
+  .matches{font-size:13px;gap:9px}
+  .find-copy h2{font-size:clamp(42px,9.5vw,68px)}
+  .find-copy p{font-size:16px}
+}
+@media(max-width:580px){
+  .film{--art:min(97vw,73svh);--center:.375;--round:14px;--fw:calc(var(--art)*.5);--fh:calc(var(--art)*.395)}
+  .compact{display:block}
+  .fan{--depth:.69}
+  .wordmark{bottom:76%;font-size:calc(var(--art)*.177)}
+  .near{--y:.54;width:36%}
+  .near.left{--x:.22}.near.right{--x:.78}
+  .far{display:none}
+  .print,.lake{border-radius:14px}
+  .promise{top:75%}
+  h1{font-size:clamp(32px,9vw,48px)}
+  .promise p{margin:14px 0 0;line-height:1.7}
+  .promise .btn{min-height:46px;padding:0 25px}
+  .price-link{font-size:12px}
+  .actions,.more{font-size:16px}
+  .example{padding:10px 16px;font-size:18px}
+  .matches{padding:9px 9px 7px;border-radius:16px;font-size:12px}
+  .find-copy h2{font-size:clamp(40px,11.4vw,62px)}
+  .results{width:min(98%,410px);min-width:0}
+}
+@media(max-width:360px){
+  :root{--gutter:15px}
+  .brand{font-size:17px}
+  .links{font-size:12px;gap:12px}
+  .links .btn{font-size:12px;padding:0 14px}
+  .promise p{font-size:15px}
+  .price-link{font-size:11px}
+  h1{font-size:clamp(26px,8.6vw,30px)}
+  .actions{margin:18px auto 12px}
+}
+@media(max-width:580px) and (max-height:700px){
+  .opening{min-height:max(510px,var(--screen))}
+  .film{--art:min(95vw,61svh);--center:.34}
+  .promise{top:75%}
+  .promise p{margin-top:10px;font-size:14px;line-height:1.55}
+  .actions{margin-block:12px 6px}
 }
 @media(prefers-reduced-motion:no-preference){
-  html{scroll-behavior:smooth}
-  .btn,.file,.file svg,.tour b,.tour label:before,.links a,.version,.version svg,.tour img,.privacy figure img{transition:transform var(--short) var(--ease),opacity var(--short) ease,color var(--short) ease,background-color var(--short) ease,box-shadow var(--short) ease}
-  .intro>*{animation:enter var(--long) var(--ease) backwards}
-  .intro h1{animation-delay:.05s}.intro p{animation-delay:.13s}.actions{animation-delay:.2s}.platforms{animation-delay:.25s}
-  .product{animation:arrive var(--long) var(--ease) .22s backwards}.phone{animation:arrive var(--long) var(--ease) .34s backwards}
-  .tour figure{animation:enter var(--normal) var(--ease) backwards}
-  .btn:active,.file:active{transform:scale(.98)}
-  @media(hover:hover) and (pointer:fine){
-    .btn:hover,.file:hover{transform:translateY(-2px)}.file:hover svg{transform:translateY(2px)}
-    .version:hover svg{transform:translate(2px,-2px)}.tour img:hover,.privacy figure img:hover{transform:scale(1.008)}
+  @keyframes arrive{from{opacity:.55;transform:translateY(9px)}}
+  h1{animation:arrive .65s var(--ease) both}
+  /* Without scroll timelines, the second scene naturally covers the sticky hero. */
+  :root{scroll-behavior:smooth}
+  a,.tour label b{transition:color .18s,background-color .18s,border-color .18s}
+  .explore svg,.more svg,.license-faq summary:after{transition:transform .25s var(--ease)}
+  .explore:hover svg,.more:hover svg{transform:translateY(3px)}
+  .tour figure{animation:arrive .32s var(--ease) both}
+  @media(min-height:740px){
+    .opening{position:sticky;top:var(--nav)}
   }
-  @supports (animation-timeline:view()){
-    .stage,.reveal{animation:appear auto linear both;animation-timeline:view();animation-range:entry 0% entry 27%}
-    .stage{animation-name:lift;animation-range:exit 0% exit 90%}
+  @supports (animation-timeline:view()) and (animation-range:contain 0% contain 100%){
+    @keyframes progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    header:after{content:"";position:absolute;bottom:-1px;left:0;width:100%;height:2px;background:linear-gradient(90deg,#8befff,#3695ff);
+      transform-origin:left;animation:progress linear both;animation-timeline:scroll(root)}
+    @keyframes lift{from{transform:translateY(38px);opacity:.38}}
+    @keyframes desk{from{transform:translateY(15%) rotateX(12deg) scale(.84);opacity:.65}to{transform:none;opacity:1}}
+    @keyframes pocket{from{transform:translate(1%,52%) rotate(5.5deg);opacity:.28}to{transform:none;opacity:1}}
+    @keyframes paired{from{transform:translate(6%,13%) scale(.94);opacity:.56}to{transform:none;opacity:1}}
+    .reveal{animation:lift linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+    .devices{view-timeline:--hardware block}
+    .workstation{animation:desk linear both;animation-timeline:--hardware;animation-range:entry 0% cover 46%}
+    .handset{animation:pocket linear both;animation-timeline:--hardware;animation-range:cover 16% cover 53%}
+    .privacy figure{animation-name:paired;animation-range:entry 0% cover 45%}
+    @media(min-height:740px){
+      .film{--travel:clamp(730px,124svh,1500px);height:calc(var(--screen) + var(--travel));
+        view-timeline:--story block;view-timeline-inset:var(--nav) 0px}
+      .screen{position:sticky;top:var(--nav);height:var(--screen);overflow:clip}
+      .opening,.discovery{position:absolute;inset:0;min-height:0}
+      .discovery{background:none;pointer-events:none;z-index:1}
+      .screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0008,transparent 65%,#0009)}
+      @keyframes title-away{to{transform:translateY(-48%) scale(.89);opacity:0}}
+      @keyframes close-fan{to{transform:translate(-50%,-50%) rotate(0);opacity:.5}}
+      @keyframes clear-copy{to{transform:translateY(-23%);opacity:0}}
+      @keyframes hide-controls{to{visibility:hidden}}
+      @keyframes fill-stage{to{width:100%;height:100%;top:50%;border-radius:0}}
+      @keyframes clear-frame{to{opacity:0}}
+      @keyframes lights{from{opacity:0}to{opacity:1}}
+      @keyframes find{from{transform:translateY(42px);opacity:0}to{transform:none;opacity:1}}
+      @keyframes matches{from{transform:translateY(28px) scale(.93);opacity:0}to{transform:none;opacity:1}}
+      .wordmark{animation:title-away linear both;animation-timeline:--story;animation-range:contain 0% contain 28%}
+      .print{animation:close-fan linear both;animation-timeline:--story;animation-range:contain 0% contain 40%}
+      .near{animation-range:contain 0% contain 31%}
+      .promise{animation:clear-copy linear both;animation-timeline:--story;animation-range:contain 0% contain 18%}
+      .promise a{animation:hide-controls step-end both;animation-timeline:--story;animation-range:contain 0% contain 18%}
+      .lake{animation:fill-stage cubic-bezier(.34,.08,.26,1) both;animation-timeline:--story;animation-range:contain 6% contain 64%}
+      .lake:after{animation:clear-frame linear both;animation-timeline:--story;animation-range:contain 35% contain 60%}
+      .screen:after{animation:lights linear both;animation-timeline:--story;animation-range:contain 38% contain 65%}
+      .find-copy{animation:find linear both;animation-timeline:--story;animation-range:contain 41% contain 65%}
+      .example{animation:find linear both;animation-timeline:--story;animation-range:contain 56% contain 74%}
+      .matches{animation:find linear both;animation-timeline:--story;animation-range:contain 67% contain 84%}
+      .matches>div{animation:matches linear both;animation-timeline:--story;animation-range:contain 69% contain 84%}
+      .matches>div:nth-child(2){animation-range:contain 72% contain 87%}
+      .matches>div:nth-child(3){animation-range:contain 75% contain 90%}
+    }
   }
-  @keyframes enter{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
-  @keyframes arrive{from{opacity:0;transform:translateY(32px) scale(.977)}to{opacity:1;transform:none}}
-  @keyframes appear{from{transform:translateY(28px)}to{transform:none}}
-  @keyframes lift{from{transform:none}to{transform:translateY(-16px)}}
 }
 @media(forced-colors:active){
-  h1 span{color:CanvasText}.btn,.file,.links .btn{border:1px solid ButtonText}
-  .tour input:checked+label{outline:2px solid Highlight;outline-offset:-2px}
+  .wordmark,h1 span,.show-title h2 span{background:none;color:CanvasText}
+  .find-copy,.example,.matches,.promise{background:Canvas;color:CanvasText}
+  .tour input:checked+label,.btn,.file{outline:2px solid Highlight;outline-offset:-2px}
+}
+
+/* Modern engines can interpolate a crop instead of recalculating layout.
+   Size the source once to cover the stage and keep the lake horizon anchored. */
+@media(prefers-reduced-motion:no-preference) and (min-height:740px){
+  @supports (animation-timeline:view()) and (animation-range:contain 0% contain 100%) and (transform:scale(calc(1cqw / 1px))){
+    .opening{container-type:size}
+    .lake{
+      inset:0;width:auto;height:auto;transform:none;box-shadow:none;background:none;border-radius:0;
+      --edge:calc(50% - var(--fw) * .5);
+      clip-path:inset(calc(var(--focus) - var(--fh) * .5) var(--edge) calc(100% - var(--focus) - var(--fh) * .5) round var(--round));
+      animation-name:crop
+    }
+    .lake:before{
+      content:"";position:absolute;top:50%;left:50%;
+      --w:max(100cqw,100cqh * 1672 / 941);--h:max(100cqh,100cqw * 941 / 1672);
+      --zoom:max(calc(var(--fw) / var(--w)),calc(var(--fh) / var(--h)));
+      --start:calc((var(--center) - .5) * 100cqh + (var(--fh) - var(--h) * var(--zoom)) * .2);
+      --finish:calc((100cqh - var(--h)) * .2);
+      width:var(--w);height:var(--h);background:#001638 url('./alpine.jpg') center/cover no-repeat;
+      animation:lake-zoom cubic-bezier(.34,.08,.26,1) both;animation-timeline:--story;animation-range:contain 6% contain 64%
+    }
+    .lake:after{
+      inset:auto;top:var(--focus);left:50%;width:var(--fw);height:var(--fh);border-radius:var(--round);
+      transform:translate(-50%,-50%);animation-range:contain 4% contain 7%
+    }
+    @keyframes crop{to{clip-path:inset(0 round 0)}}
+    @keyframes lake-zoom{
+      from{transform:translate(-50%,calc(-50% + var(--start))) scale(var(--zoom))}
+      to{transform:translate(-50%,calc(-50% + var(--finish)))}
+    }
+  }
 }
 </style>
 </head>
@@ -221,27 +517,85 @@ footer a{color:inherit}.foot-links{font-size:14px}.foot-links a:hover{color:var(
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 4v14c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v14"/></symbol>
 </svg>
 <header><nav class="wrap" aria-label="主导航">
-<a class="brand" href="#top"><img alt="" src="./icon.png" width="33" height="33">WisdomLib</a>
-<div class="links"><a class="desktop" href="#tour">功能介绍</a><a class="desktop" href="#privacy">数据安全</a><a class="desktop" href="#pricing">授权与价格</a><a href="./guide.html">使用手册</a><a class="btn" href="#download">下载应用</a></div>
+<a class="brand" href="#top"><img alt="" src="./icon.png" width="32" height="32">WisdomLib</a>
+<div class="links"><a class="desktop" href="#story">概览</a><a class="desktop" href="#tour">功能</a><a class="desktop" href="#privacy">数据安全</a><a class="prices" href="#pricing"><span class="desktop">授权与</span>价格</a><a href="./guide.html">使用手册</a><a class="btn" href="#download">下载</a></div>
 </nav></header>
 <main id="main">
-<section class="hero" aria-labelledby="headline">
-<div class="backdrop"></div>
-<div class="wrap intro">
-<a class="version" href="https://github.com/xiaomamua/wisdom-lib/releases/tag/v0.18.0"><b>v0.18.0</b> 本地智能素材库 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4.5 4H12v7.5"/></svg></a>
-<h1 id="headline">记得画面，<span>就能找到。</span></h1>
-<p>把照片、文档、网页和 AI 对话放在一起。<br>按内容搜索，按项目整理，<a href="#privacy">默认保存在本机。</a></p>
-<div class="actions"><a class="btn" href="#download"><svg aria-hidden="true"><use href="#arrow"/></svg>下载 WisdomLib</a><a class="btn ghost" href="#tour">看看怎么用 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></a></div>
-<div class="platforms">macOS &nbsp; · &nbsp; Windows &nbsp; · &nbsp; Android</div>
-<a href="#pricing" class="price-link">基础免费 · 查看高级授权 ↗</a>
+<div class="film">
+  <div class="screen">
+    <section class="opening" aria-labelledby="headline">
+      <div class="fan" aria-hidden="true">
+        <div class="wordmark">WisdomLib</div>
+        <div class="print far left tide"></div>
+        <div class="print far right coast"></div>
+        <div class="print near left stars"></div>
+        <div class="print near right dawn"></div>
+      </div>
+      <div class="lake" aria-hidden="true"></div>
+      <div class="promise">
+        <h1 id="headline">记得画面，<span>就能找到。</span></h1>
+        <p>本地智能素材库。<br class="compact">把照片、文档、网页和 AI 对话放在一起。</p>
+        <div class="actions">
+          <a class="btn" href="#download">免费下载</a>
+          <a class="explore" href="#story">向下探索 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></a>
+        </div>
+        <a href="#pricing" class="price-link">基础免费　·　高级功能可申请 15 天免费体验</a>
+      </div>
+    </section>
+    <section class="discovery" aria-labelledby="search-title">
+      <div class="find-copy">
+        <div class="kicker">内容搜索</div>
+        <h2 id="search-title">一个「水」字，<br>找到一片海。</h2>
+        <p>忘了文件名？搜画面里的事物，<br class="compact">找出散落在不同文件夹的照片。</p>
+      </div>
+      <div class="results" aria-hidden="true">
+        <div class="example"><svg><use href="#lens"/></svg>水<span>搜索示例</span></div>
+        <div class="matches">
+          <div><div class="sample dawn"></div>晨光与湖面</div>
+          <div><div class="sample tide"></div>潮起</div>
+          <div><div class="sample coast"></div>浅滩静步</div>
+        </div>
+      </div>
+      <p class="hidden">搜索「水」可以找到晨光与湖面、潮起和浅滩静步。</p>
+    </section>
+  </div>
+  <div id="story" aria-hidden="true"></div>
 </div>
-<div class="stage">
-<figure class="product"><a href="./library.jpg"><img width="1960" height="1290" fetchpriority="high" src="./library.jpg" alt="桌面素材库的图片视图，按文件夹浏览山湖、海岸与建筑照片，右侧显示原件信息"></a></figure>
-<a class="phone" href="./mobile.jpg"><img width="780" height="1688" src="./mobile.jpg" alt="手机端的素材库与照片列表"></a>
-</div>
+<section class="showcase section" aria-labelledby="devices-title">
+  <div class="wrap">
+    <div class="show-title reveal">
+      <div class="kicker">跨设备素材库</div>
+      <h2 id="devices-title">在路上收集。<span>回到桌前创作。</span></h2>
+      <p>手机上选好的照片，通过同一 Wi-Fi 传给电脑。<br>和文稿、参考网页放在一起，接着做你的项目。</p>
+    </div>
+    <div class="devices">
+      <a class="workstation" href="./library.jpg" aria-label="放大桌面端素材库截图"><img width="1960" height="1290" src="./library.jpg" alt="桌面端按文件夹浏览山湖、海岸与建筑照片，右侧显示原件信息"></a>
+      <a class="handset" href="./mobile.jpg" aria-label="放大手机端素材库截图"><img width="780" height="1688" loading="lazy" src="./mobile.jpg" alt="手机端的素材库与照片列表"></a>
+    </div>
+    <a class="more" href="#privacy">查看传输方式 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></a>
+  </div>
+</section>
+<section class="bundle" aria-labelledby="project-title">
+  <div class="bundle-stage">
+    <div class="wrap project-story">
+      <div class="project-copy">
+        <div class="kicker">中转站与项目工作台</div>
+        <h2 id="project-title">从不同文件夹，<br>到同一个项目。</h2>
+        <p>把照片、拍摄清单和参考对话放入中转站，再一起加入项目。同一份原件可以关联多个项目。</p>
+        <a class="more" href="./guide.html#project">了解项目工作台 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a>
+      </div>
+      <div class="folio" aria-hidden="true">
+        <div class="folder-back"></div>
+        <div class="paper night"><div class="sample stars"></div></div>
+        <div class="paper notes"><b>拍摄清单</b><span>湖边的晨光</span><span>傍晚的山谷</span><span>星空与倒影</span></div>
+        <div class="paper sun"><div class="sample dawn"></div></div>
+        <div class="folder-front"><svg viewBox="0 0 24 24"><use href="#folder"/></svg>山野影像企划</div>
+      </div>
+    </div>
+  </div>
 </section>
 <section class="wrap section" id="tour" aria-labelledby="tour-title">
-<div class="section-head reveal"><div><div class="kicker">功能介绍</div><h2 id="tour-title">从一张照片，到一个项目。</h2></div><a href="./guide.html">阅读图文手册 ↗</a></div>
+<div class="section-head reveal"><div><div class="kicker">功能介绍</div><h2 id="tour-title">把灵感变成项目。</h2></div><a href="./guide.html">阅读使用手册 ↗</a></div>
 <div class="tour reveal" role="group" aria-label="切换功能截图">
 <input class="hidden" type="radio" name="tour" id="search" checked><label for="search"><b><svg aria-hidden="true"><use href="#lens"/></svg>内容搜索</b><small>试着搜「水」，从不同文件夹找出湖面、海浪，还有那份海岸拍摄清单。</small></label>
 <input class="hidden" type="radio" name="tour" id="tray"><label for="tray"><b><svg aria-hidden="true"><use href="#transfer"/></svg>中转站</b><small>跨文件夹挑选照片和文稿，先放到一起。核对清单后加入项目，或交给智能体。</small></label>
@@ -259,7 +613,7 @@ footer a{color:inherit}.foot-links{font-size:14px}.foot-links a:hover{color:var(
 </section>
 </section>
 <section id="privacy" class="privacy section" aria-labelledby="safety-title"><div class="wrap">
-<div class="copy reveal"><div class="kicker">数据安全</div><h2 id="safety-title">素材放在哪里，<span>由你决定。</span></h2>
+<div class="copy reveal"><div class="kicker">数据安全</div><h2 id="safety-title">素材去哪里，<span>由你决定。</span></h2>
 <dl>
 <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 5-5"/></svg>默认本机保存</dt>
 <dd>浏览、整理和本地搜索在设备上完成。WisdomLib 不会自动将素材和对话上传到云端。</dd>
@@ -273,26 +627,28 @@ footer a{color:inherit}.foot-links{font-size:14px}.foot-links a:hover{color:var(
 <figure class="reveal"><a href="./nearby.jpg"><img loading="lazy" src="./nearby.jpg" width="2180" height="1400" alt="局域网直传中，电脑与手机两端完成配对，等待选择文件"></a>
 <figcaption>配对后，可以直接选文件、文件夹或素材库里的内容。<a href="./guide.html#transfer">查看步骤 ↗</a></figcaption></figure>
 </div></section>
-<section id="pricing" class="wrap section pricing" aria-labelledby="pricing-title">
+<section id="pricing" class="section pricing" aria-labelledby="pricing-title">
+<div class="wrap">
 <div class="section-head reveal"><div><div class="kicker">授权与价格</div>
 <h2 id="pricing-title">基础免费，高级功能按需开启。</h2></div>
 <a href="./guide.html#license">查看激活步骤 ↗</a></div>
 <div class="offer reveal"><p class="baseline">本地文件管理、浏览、基础搜索和导出始终免费。</p>
 <p>体验和付费方案均可使用跨项目与会话深度搜索、智能整理与 AI 排序、智能体接续与素材发送。</p>
-<dl class="rates"><div class="rate rate-trial"><dt>体验</dt><dd><strong>免费</strong><span>7 天</span></dd></div><div class="rate rate-month"><dt>月度</dt><dd><strong>¥19</strong><span>1 个月</span></dd></div><div class="rate rate-quarter"><dt>季度</dt><dd><strong>¥49</strong><span>3 个月</span></dd></div><div class="rate rate-year"><dt>年度</dt><dd><strong>¥99</strong><span>12 个月</span></dd></div><div class="rate rate-lifetime"><dt>买断</dt><dd><strong>¥199</strong><span>长期有效</span></dd></div></dl>
+<dl class="rates"><div class="rate rate-trial"><dt>体验</dt><dd><strong>免费</strong><span>15 天</span></dd></div><div class="rate rate-month"><dt>月度</dt><dd><strong>¥19</strong><span>1 个月</span></dd></div><div class="rate rate-quarter"><dt>季度</dt><dd><strong>¥49</strong><span>3 个月</span></dd></div><div class="rate rate-year"><dt>年度</dt><dd><strong>¥99</strong><span>12 个月</span></dd></div><div class="rate rate-lifetime"><dt>买断</dt><dd><strong>¥199</strong><span>长期有效</span></dd></div></dl>
 <div class="license-steps"><div><h3>在本机离线激活</h3>
 <p>打开「授权与价格」，选择方案，复制申请信息。请将所选方案和机器码私下发给作者，获取激活码。收到后，粘贴激活码即可使用。</p>
-<p>每份授权限一台设备，每台可体验一次。签发起算，续期保留剩余时间，不自动扣费。</p></div>
+<p>每份授权限一台设备，每台可体验一次。有效期从签发时起算，以激活码为准。续期保留剩余时间，不自动扣费。</p></div>
 <div class="license-faq"><details><summary>到期后，原来的文件怎么办？</summary><p>保留原件、标签和已有记录，仍可在本地浏览、管理、基础搜索和导出。</p></details><details><summary>可以换设备吗？</summary><p>换机或重装导致机器码改变时，请私下联系作者，提供原授权编号和新机器码。</p></details><details><summary>买断还需续费吗？</summary><p>买断码在绑定的设备上长期有效。自选 AI 服务和网盘的费用由相应服务商收取。</p></details></div></div></div>
+</div>
 </section>
 <section class="section download" id="download" aria-labelledby="download-title"><div class="wrap reveal">
 <img class="appmark" src="./icon.png" width="76" height="76" alt="">
-<div class="kicker">WisdomLib　·　稳定版 v0.18.0</div><h2 id="download-title">选择你的设备</h2>
-<p class="detail">基础功能免费使用，<a href="#pricing">高级功能可申请 7 天体验</a>。</p>
-<div class="files"><a class="file" href="https://github.com/xiaomamua/wisdom-lib/releases/download/v0.18.0/WisdomLib-macOS-arm64.zip"><div><strong>macOS</strong><span>Apple 芯片 &nbsp;·&nbsp; ZIP &nbsp;·&nbsp; 189.4 MiB</span></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-<a class="file" href="https://github.com/xiaomamua/wisdom-lib/releases/download/v0.18.0/WisdomLib-Setup-Windows-x64.exe"><div><strong>Windows</strong><span>x64 &nbsp;·&nbsp; EXE &nbsp;·&nbsp; 179.1 MiB</span></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-<a class="file" href="https://github.com/xiaomamua/wisdom-lib/releases/download/v0.18.0/WisdomLib-Android-arm64.apk"><div><strong>Android</strong><span>ARM64 &nbsp;·&nbsp; APK &nbsp;·&nbsp; 208.4 MiB</span></div><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
-<div class="mirrors"><a href="https://gitee.com/muama/wisdom-lib/releases/tag/v0.18.0">Gitee 分卷下载 ↗</a><a href="https://github.com/xiaomamua/wisdom-lib/releases/tag/v0.18.0">版本说明与校验值 ↗</a><a href="./guide.html#install">安装与升级 ↗</a></div>
+<div class="kicker">WisdomLib　·　稳定版 v0.18.1</div><h2 id="download-title">下载 WisdomLib</h2>
+<p class="detail">基础功能免费使用，<a href="#pricing">高级功能可免费体验 15 天</a>。</p>
+<div class="files"><a class="file" href="https://github.com/xiaomamua/wisdom-lib/releases/download/v0.18.1/WisdomLib-macOS-arm64.zip"><div><strong>macOS</strong><span>Apple 芯片 &nbsp;·&nbsp; ZIP &nbsp;·&nbsp; 189.4 MiB</span></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<a class="file" href="https://github.com/xiaomamua/wisdom-lib/releases/download/v0.18.1/WisdomLib-Setup-Windows-x64.exe"><div><strong>Windows</strong><span>x64 &nbsp;·&nbsp; EXE &nbsp;·&nbsp; 179.1 MiB</span></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<a class="file" href="https://github.com/xiaomamua/wisdom-lib/releases/download/v0.18.1/WisdomLib-Android-arm64.apk"><div><strong>Android</strong><span>ARM64 &nbsp;·&nbsp; APK &nbsp;·&nbsp; 208.4 MiB</span></div><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<div class="mirrors"><a href="https://gitee.com/muama/wisdom-lib/releases/tag/v0.18.1">Gitee 发行说明 ↗</a><a href="https://github.com/xiaomamua/wisdom-lib/releases/tag/v0.18.1">版本说明与校验值 ↗</a><a href="./guide.html#install">安装与升级 ↗</a></div>
 <p class="facts">在「使用教程 → 关于与更新」可选择 GitHub 或 Gitee，核验下载后手动安装。<br>macOS 包为本机签名，尚未公证。Windows 安装程序尚无发布者签名。Android 稳定版与旧试用版可同时保留，请先导出旧版资料。iPhone 暂未开放下载。</p>
 </div></section>
 </main>
