@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#000000">
 <meta name="description" content="WisdomLib 是本地优先的智能素材库。按画面查找照片、文档、网页和 AI 对话，关联到项目。默认保存在本机，同一 Wi-Fi 直传，或手动同步到自己的网盘。">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-kamOEBF5SgSrmopbVv/cs5oaaqHm0lrr4+h/az7DHF0='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-kamOEBF5SgSrmopbVv/cs5oaaqHm0lrr4+h/az7DHF0=' 'sha256-qxW+dX1m+ZOooN2jeFug709W8s5pjcMmRYPev9quM/k='; connect-src https://gitee.com/api/v5/repos/muama/wisdom-lib/releases/ https://foruda.gitee.com/attach_file/; base-uri 'none'; form-action 'none'">
 <title>WisdomLib · 本地智能素材库</title>
 <link rel="icon" href="./icon.png">
 <link rel="apple-touch-icon" href="./icon.png">
@@ -207,12 +207,28 @@ figcaption{font-size:14px;text-align:center;line-height:1.6;margin:18px 0 0;colo
 .appmark{width:82px;height:82px;margin:0 auto 21px;border-radius:23%;box-shadow:0 6px 24px #0006,inset 0 0 0 2px #ffffff53}
 .download h2{letter-spacing:-.045em}
 .detail{color:#c5c6ce;margin-top:18px}
-.files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;text-align:left;margin:52px auto 30px;max-width:1024px}
-.file{padding:clamp(23px,2.3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:10px;background:#131316;border:1px solid #ffffff27;border-radius:22px}
+.downloads{margin:36px auto 26px;max-width:1024px}
+.sources{display:inline-flex;max-width:100%;gap:3px;background:#ffffff10;border:1px solid #ffffff26;border-radius:999px;padding:4px;margin-bottom:26px}
+.sources label{color:#d1d8e2;display:flex;align-items:center;justify-content:center;min-height:44px;min-width:0;padding:0 clamp(13px,2vw,26px);font-size:15px;font-weight:550;border-radius:999px;cursor:pointer}
+.sources label:hover{background:#ffffff0e}
+#src-gitee:checked~.sources [for=src-gitee],#src-github:checked~.sources [for=src-github]{background:var(--blue);color:white}
+#src-gitee:focus-visible~.sources [for=src-gitee],#src-github:focus-visible~.sources [for=src-github]{outline:3px solid var(--accent);outline-offset:3px}
+.files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;text-align:left}
+.package{scroll-margin-top:20px}
+.file{font:inherit;color:inherit;width:100%;height:100%;text-align:left;cursor:pointer;touch-action:manipulation;padding:clamp(23px,2.3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:10px;background:#131316;border:1px solid #ffffff27;border-radius:22px}
+.needs-script :is(.sources,input,.gitee),#src-github:checked~.files .gitee,
+.downloads:not(.needs-script) #src-gitee:checked~.files .gitee+.github{display:none}
 .file strong{display:block;font-weight:620;font-size:clamp(21px,2vw,28px);line-height:1.25;letter-spacing:-.025em}
-.file span{display:block;color:#babbc4;font-size:14px;line-height:1.5;margin-top:7px}
+.file small{display:block;color:#babbc4;font-size:14px;line-height:1.5;margin-top:7px;word-spacing:.15em}
+.file small span{word-spacing:normal;white-space:nowrap}
 .file svg{width:26px;height:26px;color:var(--accent)}
-.file:hover{text-decoration:none;border-color:#79c8ff;background:#101e31}
+.file:hover,.file[aria-busy=true],.package:target .file{text-decoration:none;border-color:#79c8ff;background:#101e31}
+.file[aria-disabled=true]:not([aria-busy]){opacity:.65;cursor:wait}
+.download-status:not([hidden]){display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap;text-align:left;margin:18px auto 0;max-width:690px;font-size:15px}
+.download-status span{flex:auto;overflow-wrap:anywhere}
+.download-status button,.download-status a{font:inherit;color:var(--accent);min-height:44px;line-height:44px;background:none;border:0;padding:0;cursor:pointer}
+.download-status button:hover{text-decoration:underline}
+.download-status progress{width:100%;height:6px;accent-color:var(--accent)}
 .mirrors,.foot-links{display:flex;justify-content:center;flex-wrap:wrap;column-gap:30px;row-gap:8px}
 .facts{max-width:760px;margin:23px auto 0;color:var(--dim);font-size:14px;line-height:1.8;text-wrap:pretty}
 footer{color:var(--dim);font-size:13px;padding:25px 0 38px;border-top:1px solid #ffffff24}
@@ -228,8 +244,8 @@ footer a{color:#dddde2}
   .tour label{padding:17px 0}
   .tour label small{font-size:15px}
   .privacy>.wrap{grid-template-columns:43% 52%}
-  .file{padding:21px 16px}
-  .file span{font-size:13px}
+  .file{padding:21px 14px;gap:6px}
+  .file small{font-size:13px;word-spacing:normal}
   .file svg{width:20px}
   .license-steps{gap:6%}
 }
@@ -252,9 +268,11 @@ footer a{color:#dddde2}
   .features p,.license-steps{font-size:15px}
   .license-steps{padding-bottom:8px}
   .license-faq{margin-top:16px}
-  .files{display:flex;flex-direction:column;max-width:470px;gap:12px;margin:36px auto 22px}
+  .downloads{max-width:470px;margin:26px auto 20px}
+  .sources{margin-bottom:20px}
+  .files{display:flex;flex-direction:column;gap:12px}
   .file{padding:21px 24px;border-radius:18px}
-  .file span{margin-top:4px}
+  .file small{margin-top:4px}
   .file svg{width:22px}
 }
 @media(max-width:680px){
@@ -807,10 +825,22 @@ footer a{color:#dddde2}
 <img class="appmark" src="./icon.png" width="76" height="76" alt="">
 <h2 id="download-title">下载 WisdomLib</h2>
 <p class="detail">基础功能免费使用，<a href="#pricing">高级功能可免费体验 15 天</a>。</p>
-<div class="files"><a class="file" href="https://github.com/xiaomamua/wisdom-lib/releases/download/v1.0.0/WisdomLib-macOS-arm64.zip"><div><strong>macOS</strong><span>Apple 芯片 &nbsp;·&nbsp; ZIP &nbsp;·&nbsp; 189.4 MiB</span></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-<a class="file" href="https://github.com/xiaomamua/wisdom-lib/releases/download/v1.0.0/WisdomLib-Setup-Windows-x64.exe"><div><strong>Windows</strong><span>x64 &nbsp;·&nbsp; EXE &nbsp;·&nbsp; 179.1 MiB</span></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-<a class="file" href="https://github.com/xiaomamua/wisdom-lib/releases/download/v1.0.0/WisdomLib-Android-arm64.apk"><div><strong>Android</strong><span>ARM64 &nbsp;·&nbsp; APK &nbsp;·&nbsp; 208.4 MiB</span></div><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
-<div class="mirrors"><a href="https://gitee.com/muama/wisdom-lib/releases/tag/v1.0.0">Gitee 分卷下载 ↗</a><a href="https://github.com/xiaomamua/wisdom-lib/releases/tag/v1.0.0">版本说明与校验值 ↗</a><a href="./guide.html#install">安装与升级 ↗</a></div>
+<div class="downloads needs-script" role="group" aria-label="下载来源和平台">
+<input type="radio" name="source" class="hidden" id="src-gitee" checked>
+<input type="radio" name="source" class="hidden" id="src-github">
+<div class="sources"><label for="src-gitee">Gitee 下载</label><label for="src-github">GitHub 下载</label></div>
+<div class="files"><div class="package" id="download-macOS-arm64"><button type="button" class="file gitee" data-gitee="{&quot;name&quot;:&quot;WisdomLib-macOS-arm64.zip&quot;,&quot;size&quot;:198619743,&quot;sha256&quot;:&quot;ef33dfafa1a79e7695a90182f8ab62ff1f22e6e05197b6d6f70f711bfa2729ed&quot;,&quot;sources&quot;:[[&quot;https://gitee.com/api/v5/repos/muama/wisdom-lib/releases/1495015/attach_files/4286624/download&quot;,96000000,&quot;9fce584446e79013cd00d65d4e96c098309f2b89df25b2de3978cd643c7cd123&quot;],[&quot;https://gitee.com/api/v5/repos/muama/wisdom-lib/releases/1495015/attach_files/4286643/download&quot;,96000000,&quot;d5bdbea43cb0b8384b4b5a6fa29b78153dc4f485af3ce79346e3909f39322649&quot;],[&quot;https://gitee.com/api/v5/repos/muama/wisdom-lib/releases/1495015/attach_files/4286645/download&quot;,6619743,&quot;b659f17eecddcafc817c7919b4e62bf366052e1267308e6c9952c55ec9621f83&quot;]]}" aria-label="从 Gitee 下载 macOS Apple 芯片 ZIP，189.4 MiB"><span><strong>macOS</strong><small>Apple 芯片 · ZIP · <span>189.4 MiB</span></small></span><svg aria-hidden="true"><use href="#arrow"/></svg></button><a class="file github" href="https://github.com/xiaomamua/wisdom-lib/releases/download/v1.0.0/WisdomLib-macOS-arm64.zip" aria-label="从 GitHub 下载 macOS Apple 芯片 ZIP，189.4 MiB"><span><strong>macOS</strong><small>Apple 芯片 · ZIP · <span>189.4 MiB</span></small></span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<div class="package" id="download-Windows-x64"><button type="button" class="file gitee" data-gitee="{&quot;name&quot;:&quot;WisdomLib-Setup-Windows-x64.exe&quot;,&quot;size&quot;:187836451,&quot;sha256&quot;:&quot;5d99656e8a516524e04a2a99202423848ceedb859af74d30926aeec76e3ca772&quot;,&quot;sources&quot;:[[&quot;https://gitee.com/api/v5/repos/muama/wisdom-lib/releases/1495015/attach_files/4286580/download&quot;,96000000,&quot;5c383995cc85f1ff7121cd81a2f89de9401bd72438b198053d1f4c2454713a82&quot;],[&quot;https://gitee.com/api/v5/repos/muama/wisdom-lib/releases/1495015/attach_files/4286596/download&quot;,91836451,&quot;a023fe91357c8d97b33cd868000d3c7a0ec6d7f1f2689be99fd0499f509eb2c1&quot;]]}" aria-label="从 Gitee 下载 Windows x64 EXE，179.1 MiB"><span><strong>Windows</strong><small>x64 · EXE · <span>179.1 MiB</span></small></span><svg aria-hidden="true"><use href="#arrow"/></svg></button><a class="file github" href="https://github.com/xiaomamua/wisdom-lib/releases/download/v1.0.0/WisdomLib-Setup-Windows-x64.exe" aria-label="从 GitHub 下载 Windows x64 EXE，179.1 MiB"><span><strong>Windows</strong><small>x64 · EXE · <span>179.1 MiB</span></small></span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<div class="package" id="download-Android-arm64"><button type="button" class="file gitee" data-gitee="{&quot;name&quot;:&quot;WisdomLib-Android-arm64.apk&quot;,&quot;size&quot;:218558489,&quot;sha256&quot;:&quot;6128ca9dab85b3561c25053261d5c7ceaa4915721c867392e8a398f99cb576bd&quot;,&quot;sources&quot;:[[&quot;https://gitee.com/api/v5/repos/muama/wisdom-lib/releases/1495015/attach_files/4286516/download&quot;,96000000,&quot;6ff5000340cf92fa2e52b78112d3ec2971ea41794493b2ac19e18326a41ec807&quot;],[&quot;https://gitee.com/api/v5/repos/muama/wisdom-lib/releases/1495015/attach_files/4286546/download&quot;,96000000,&quot;90476cc2d94507d99d0fbb77bab17e719e7599354723a5859bf6933132bf35a5&quot;],[&quot;https://gitee.com/api/v5/repos/muama/wisdom-lib/releases/1495015/attach_files/4286551/download&quot;,26558489,&quot;1deef79203a1b22f9b016ca646893ce84e4fbde8e370010c0774fd7380196571&quot;]]}" aria-label="从 Gitee 下载 Android ARM64 APK，208.4 MiB"><span><strong>Android</strong><small>ARM64 · APK · <span>208.4 MiB</span></small></span><svg aria-hidden="true"><use href="#arrow"/></svg></button><a class="file github" href="https://github.com/xiaomamua/wisdom-lib/releases/download/v1.0.0/WisdomLib-Android-arm64.apk" aria-label="从 GitHub 下载 Android ARM64 APK，208.4 MiB"><span><strong>Android</strong><small>ARM64 · APK · <span>208.4 MiB</span></small></span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
+<div class="download-status" hidden>
+<span role="status"></span>
+<button type="button">取消下载</button>
+<a class="save" hidden>重新保存</a>
+<a class="alternate" hidden>改用 GitHub 下载</a>
+<progress aria-label="下载进度" max="100" value="0"></progress>
+</div>
+</div>
+<div class="mirrors"><a href="https://gitee.com/muama/wisdom-lib/releases/tag/v1.0.0">Gitee 发行说明 ↗</a><a href="https://github.com/xiaomamua/wisdom-lib/releases/tag/v1.0.0">版本说明与校验值 ↗</a><a href="./guide.html#install">安装与升级 ↗</a></div>
 <p class="facts">当前版本 v1.0.0。在「使用教程 → 关于与更新」可选择 GitHub 或 Gitee，核验下载后手动安装。<br>macOS 包为本机签名，尚未公证。Windows 安装程序尚无发布者签名。Android 稳定版与旧试用版可同时保留，请先导出旧版资料。iPhone 暂未开放下载。</p>
 </div></section>
 </main>
@@ -969,6 +999,130 @@ footer a{color:#dddde2}
   if (active.addEventListener) active.addEventListener("change",setup);
   else active.addListener(setup);
   setup();
+})();
+</script>
+<script>/* Only a click starts a transfer. The publisher pins the attachment IDs,
+   sizes and SHA-256 values to the same release as the GitHub fallback. */
+(() => {
+  "use strict";
+  const box = document.querySelector(".downloads.needs-script");
+  if (!box || !window.isSecureContext || !window.crypto?.subtle || !window.fetch ||
+      !window.AbortController || !window.ReadableStream || !URL.createObjectURL ||
+      !("download" in HTMLAnchorElement.prototype)) return;
+
+  const status = box.querySelector(".download-status");
+  const message = status.querySelector("[role=status]");
+  const progress = status.querySelector("progress");
+  const cancel = status.querySelector("button");
+  const alternate = status.querySelector(".alternate");
+  const save = status.querySelector(".save");
+  const buttons = box.querySelectorAll("button[data-gitee]");
+  let current, expiry;
+
+  function releaseFile() {
+    clearTimeout(expiry);
+    if (save.hasAttribute("href")) URL.revokeObjectURL(save.href);
+    save.removeAttribute("href");
+    save.hidden = true;
+  }
+
+  async function verify(bytes, expected) {
+    const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+    const hex = Array.from(hash, value => value.toString(16).padStart(2, "0")).join("");
+    if (hex !== expected) throw new Error("integrity");
+  }
+
+  async function receive(file, controller, platform) {
+    const bytes = new Uint8Array(file.size);
+    let offset = 0, timer;
+    // Allow slow connections. Only a complete pause triggers the timeout.
+    function resetTimeout() {
+      clearTimeout(timer);
+      timer = setTimeout(() => controller.abort(), 45000);
+    }
+    try {
+      for (const [url, size, digest] of file.sources) {
+        resetTimeout();
+        const response = await fetch(url, {
+          signal: controller.signal, credentials: "omit", referrerPolicy: "no-referrer"
+        });
+        if (response.status !== 200 || !response.body) throw new Error("network");
+        const reader = response.body.getReader();
+        const start = offset;
+        while (true) {
+          const {done, value} = await reader.read();
+          if (done) break;
+          resetTimeout();
+          if (offset + value.length > start + size) throw new Error("integrity");
+          bytes.set(value, offset);
+          offset += value.length;
+          const percent = Math.floor(100 * offset / file.size);
+          if (percent !== progress.value) {
+            progress.value = percent;
+            message.textContent = "正在从 Gitee 下载 " + platform + " 版 · " + percent + "%";
+          }
+        }
+        if (offset !== start + size) throw new Error("integrity");
+        await verify(bytes.subarray(start, offset), digest);
+      }
+    } finally {
+      clearTimeout(timer);
+    }
+    if (offset !== file.size) throw new Error("integrity");
+    message.textContent = "正在校验 " + platform + " 安装包…";
+    await verify(bytes, file.sha256);
+    return bytes;
+  }
+
+  async function download(button) {
+    if (current) return;
+    releaseFile();
+    const file = JSON.parse(button.dataset.gitee);
+    const platform = button.querySelector("strong").textContent;
+    const controller = new AbortController();
+    current = controller;
+    button.setAttribute("aria-busy", "true");
+    buttons.forEach(el => el.setAttribute("aria-disabled", "true"));
+    status.hidden = progress.hidden = cancel.hidden = false;
+    alternate.hidden = true;
+    progress.value = 0;
+    message.textContent = "正在连接 Gitee…";
+    status.scrollIntoView({block: "nearest"});
+    try {
+      const bytes = await receive(file, controller, platform);
+      if (controller.signal.aborted) throw new Error("cancelled");
+      const type = file.name.endsWith(".apk") ? "application/vnd.android.package-archive" :
+        file.name.endsWith(".zip") ? "application/zip" : "application/octet-stream";
+      save.href = URL.createObjectURL(new Blob([bytes], {type}));
+      save.download = file.name;
+      save.hidden = false;
+      message.textContent = platform + " 安装包校验通过，请在浏览器下载列表中查看。";
+      save.click();
+      expiry = setTimeout(releaseFile, 120000);
+    } catch (error) {
+      const cancelled = controller.signal.reason === "cancelled";
+      controller.abort();
+      message.textContent = cancelled ? "下载已取消。" :
+        error.message === "integrity" ? "安装包校验失败，已停止保存。" : "Gitee 下载中断，请重试或改用 GitHub。";
+      alternate.href = button.parentElement.querySelector(".github").href;
+      alternate.hidden = cancelled;
+    } finally {
+      current = null;
+      if (document.activeElement === cancel) button.focus({preventScroll: true});
+      cancel.hidden = progress.hidden = true;
+      button.removeAttribute("aria-busy");
+      buttons.forEach(el => el.removeAttribute("aria-disabled"));
+    }
+  }
+
+  cancel.addEventListener("click", () => current?.abort("cancelled"));
+  box.querySelector("#src-github").addEventListener("change", () => current?.abort("cancelled"));
+  buttons.forEach(button => button.addEventListener("click", () => download(button)));
+  window.addEventListener("pagehide", () => {
+    current?.abort();
+    releaseFile();
+  });
+  box.classList.remove("needs-script");
 })();
 </script>
 </body>
