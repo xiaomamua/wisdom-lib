@@ -1,30 +1,30 @@
 <p align="center"><img src="./icon.png" width="88" alt="WisdomLib"></p>
 
-# WisdomLib · 把素材和创作过程放在一起
+# WisdomLib · 本地智能素材库与运营日历
 
-只记得照片里的湖面，或是文稿中的一句话？在 WisdomLib 输入这些线索，就能查找相关照片、文档、网页和 AI 对话。选好素材，直接关联到手头的项目。
+把照片、视频、音频、文稿、社交平台收藏和 AI 对话要点放在一起。搜「未排期的探店视频」，预览原件，再把选中的素材加入运营日历。
 
 **默认本机保存，日常整理和本地搜索无需将素材上传到云端。**
 
 产品主页　[https://xiaomamua.github.io/wisdom-lib/](https://xiaomamua.github.io/wisdom-lib/)
 
-[图文使用手册](./GUIDE.md) · [在线阅读](https://xiaomamua.github.io/wisdom-lib/guide.html) · [GitHub 最新版](https://github.com/xiaomamua/wisdom-lib/releases/latest) · [CNB 发行页](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/tag/v1.0.0)
+[图文使用手册](./GUIDE.md) · [在线阅读](https://xiaomamua.github.io/wisdom-lib/guide.html) · [GitHub 最新版](https://github.com/xiaomamua/wisdom-lib/releases/latest) · [CNB 发行页](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/tag/v1.1.0)
 
 ## 下载
 
 | 平台 | 大小 | CNB 下载 | GitHub 下载 |
 | --- | --- | --- | --- |
-| macOS · Apple 芯片 | 189.4 MiB | [下载 ZIP](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.0.0/WisdomLib-macOS-arm64.zip) | [下载 ZIP](https://github.com/xiaomamua/wisdom-lib/releases/download/v1.0.0/WisdomLib-macOS-arm64.zip) |
-| Windows · x64 | 179.1 MiB | [下载 EXE](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.0.0/WisdomLib-Setup-Windows-x64.exe) | [下载 EXE](https://github.com/xiaomamua/wisdom-lib/releases/download/v1.0.0/WisdomLib-Setup-Windows-x64.exe) |
-| Android · ARM64 | 208.4 MiB | [下载 APK](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.0.0/WisdomLib-Android-arm64.apk) | [下载 APK](https://github.com/xiaomamua/wisdom-lib/releases/download/v1.0.0/WisdomLib-Android-arm64.apk) |
+| macOS · Apple 芯片 | 190.3 MiB | [下载 ZIP](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.1.0/WisdomLib-macOS-arm64.zip) | [下载 ZIP](https://github.com/xiaomamua/wisdom-lib/releases/download/v1.1.0/WisdomLib-macOS-arm64.zip) |
+| Windows · x64 | 179.6 MiB | [下载 EXE](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.1.0/WisdomLib-Setup-Windows-x64.exe) | [下载 EXE](https://github.com/xiaomamua/wisdom-lib/releases/download/v1.1.0/WisdomLib-Setup-Windows-x64.exe) |
+| Android · ARM64 | 210.1 MiB | [下载 APK](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.1.0/WisdomLib-Android-arm64.apk) | [下载 APK](https://github.com/xiaomamua/wisdom-lib/releases/download/v1.1.0/WisdomLib-Android-arm64.apk) |
 
 **首次安装**　在[下载页](https://xiaomamua.github.io/wisdom-lib/#download)选择平台，默认从 CNB 下载完整安装包，也可切换到 GitHub。
 
 Windows 可在安装向导点「浏览」选择位置，升级默认沿用上次目录。macOS 需使用 Apple 芯片。Android 稳定版与旧试用版各自保存数据，先导出旧版资料。iPhone 暂未开放下载。
 
-**Android 升级**时如果旧版提示保存失败，可用浏览器[下载完整 APK](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.0.0/WisdomLib-Android-arm64.apk)。先备份资料，核对校验值后直接覆盖安装，无需卸载原稳定版。
+**Android 升级**时如果旧版提示保存失败，可用浏览器[下载完整 APK](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.1.0/WisdomLib-Android-arm64.apk)。先备份资料，核对校验值后直接覆盖安装，无需卸载原稳定版。
 
-[安装与升级](https://xiaomamua.github.io/wisdom-lib/guide.html#install) · [下载 SHA256SUMS](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.0.0/SHA256SUMS) · [v1.0.0 发行说明](https://github.com/xiaomamua/wisdom-lib/releases/tag/v1.0.0)
+[安装与升级](https://xiaomamua.github.io/wisdom-lib/guide.html#install) · [下载 SHA256SUMS](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.1.0/SHA256SUMS) · [v1.1.0 发行说明](https://github.com/xiaomamua/wisdom-lib/releases/tag/v1.1.0)
 
 > 安装前请备份重要资料，并核对来源和完整文件的 SHA-256。macOS 包为本机签名，尚未经过 Apple 公证。Windows 安装程序尚无发布者签名。
 
@@ -61,11 +61,12 @@ Windows 可在安装向导点「浏览」选择位置，升级默认沿用上次
 
 ![局域网直传时，电脑端和手机端配对成功后的操作界面](./nearby.jpg)
 
-## 从第一张照片开始
+## 从素材到发布计划
 
-1. **归集文件。** 直接进入素材库，点「归集」添加照片和文稿，或从电脑浏览器扩展收下网页和 AI 会话。
-2. **用内容找图。** 等本机建立索引后，试着搜「水」，找出湖面、海滩和海浪。也能用参考图、原文、文件名或 #标签查找。
-3. **把选中的内容加入项目。** 跨文件夹多选，放入「中转站」再关联原件。不同项目可以共用同一文件，移除关联后仍保留原件。
+1. **[归集素材](https://xiaomamua.github.io/wisdom-lib/guide.html#library)**　点「归集」选择文件或文件夹，预览后点「确认归集」。源文件留在原处。从「最近添加」核对新素材。
+2. **[收藏参考内容](https://xiaomamua.github.io/wisdom-lib/guide.html#capture)**　用「粘贴收藏」保存小红书、抖音等平台的分享文案和首个链接。用「保存 AI 要点」留下对话结论。两种操作都无需浏览器扩展。
+3. **[智能搜索](https://xiaomamua.github.io/wisdom-lib/guide.html#search)**　试试「上个月收藏的小红书咖啡店文案」「蓝色图片」或「上次 AI 给我的视频脚本」。搜索只查已保存的内容。条件不合适时，点「普通搜索」按原文查找。
+4. **[加入排期](https://xiaomamua.github.io/wisdom-lib/guide.html#calendar)**　选 1 至 12 份可用素材，点「加入排期」。确认日期，按需填写平台和发布时间。运营日历支持按月或周查看、改期和标记已发布。发布仍需你在对应平台完成。
 
 ![在项目中搜索「水」，找到不同文件夹里的湖面与海浪](./search.jpg)
 
@@ -75,7 +76,7 @@ Windows 可在安装向导点「浏览」选择位置，升级默认沿用上次
 | --- | --- |
 | [时间线与智能合集](https://xiaomamua.github.io/wisdom-lib/guide.html#organize) | 按年、月、日回看拍摄记录。把经常使用的筛选条件存成合集，自动收拢符合条件的新素材。 |
 | [深度搜索](https://xiaomamua.github.io/wisdom-lib/guide.html#search) | 从画面、文稿和跨项目对话里找线索，点结果回到原文件或讨论。 |
-| [网页与 AI 会话](https://xiaomamua.github.io/wisdom-lib/guide.html#capture) | 在电脑端的「归集 → 浏览器扩展」安装扩展，收藏网页与对话，或从本机查看已支持的智能体会话。 |
+| [浏览器扩展](https://xiaomamua.github.io/wisdom-lib/guide.html#extension) | 从电脑端「归集 → 浏览器扩展」开始，确认安装和配对后，可收藏网页、图片、摘录及已加载的 AI 会话。 |
 | [中转站与项目工作台](https://xiaomamua.github.io/wisdom-lib/guide.html#project) | 让照片、参考链接、文案和相关会话并排出现，按故事和流程安排工作，再把项目交接给协作者。 |
 | [智能体接入](https://xiaomamua.github.io/wisdom-lib/guide.html#agents) | 使用已登录的本地命令行工具，或为内置智能体配置模型供应商。预览任务后交给选中的智能体整理，或换一个智能体接着聊。 |
 
@@ -85,13 +86,21 @@ Windows 可在安装向导点「浏览」选择位置，升级默认沿用上次
 
 ## 常见问题
 
+**「未使用」指什么？**
+
+只核对未归档项目内的排期，已完成的安排也算使用。在项目里查找时，只核对当前项目。应用无法判断素材是否在其他平台用过。
+
+**为什么还需要在浏览器里确认？**
+
+支持本地扩展包的浏览器可一键发起安装。Safari 扩展随 Mac 应用内置，需本人启用，本机签名可能受限。Chrome 和 Edge 需在扩展管理页加载准备好的目录，Firefox 需临时载入清单。详见[各浏览器的操作步骤](https://xiaomamua.github.io/wisdom-lib/guide.html#extension)。
+
 **Windows 已经装了智能体，为什么不能选择？**
 
 打开「智能体与供应商 → 本地智能体」，点「重新检测」。自定义安装可点文件夹图标指定安装位置或命令目录。仅显示「已安装桌面版」时，还需要可调用的内置命令或独立命令行工具。ChatGPT 与 Codex、WorkBuddy 与 CodeBuddy 的可用性取决于本机安装内容。详见[接入步骤](https://xiaomamua.github.io/wisdom-lib/guide.html#agents)。
 
 **怎么查教程、检查新版？**
 
-电脑按 **F1**，手机点「归集 → 使用教程」。搜索一个操作即可查看步骤。在「关于与更新」检查版本，旧版用户可选择 GitHub。启动检查默认关闭。
+电脑按 **F1**，手机点「归集 → 更多归集方式 → 使用教程」。搜索一个操作即可查看步骤。在「关于与更新」检查版本，旧版用户可选择 GitHub。启动检查默认关闭。
 
 ![应用内的使用教程](./guide.jpg)
 
@@ -99,8 +108,11 @@ Windows 可在安装向导点「浏览」选择位置，升级默认沿用上次
 
 ## 本版更新
 
-- 使用手册按任务介绍素材搜索、项目整理和设备互传，下载页可查看安装与更新说明。
-- 升级后可继续使用本机素材库和已有激活码，原授权期限保持不变。
-- 可在「授权与价格」申请 15 天高级功能体验，基础管理、浏览、搜索和导出继续免费。
+- 在素材详情里直接播放本地视频和音频、阅读图文与收藏的网页内容。只有链接时可查看已保存的网址和备注。
+- 批量添加图片、视频和音频时，缩略图和浏览位置更稳定。Mac 上成批导入小文件更快。
+- 可粘贴小红书等平台的分享文案和链接，保存 AI 对话要点，按类型、时间和排期状态查找素材。
+- 从素材或项目进入运营日历，在月视图和周视图里调整日期、平台和发布进度。
+- 修复超大会话文件阻断归集、提醒无法消除的问题。遇到超长记录会提示跳过数量，其他会话继续归集。
+- 简化浏览器扩展准备和配对流程，保留浏览器要求的确认步骤。
 
 本仓库提供应用下载、说明、签名更新信息和静态页面。发行标签归档只包含发布说明与校验值。截图来自隔离测试库，照片使用 [Unsplash 样片](https://unsplash.com/license)。应用首次打开不会写入演示数据。
