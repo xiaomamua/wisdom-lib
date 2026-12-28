@@ -2,31 +2,39 @@
 
 # WisdomLib · 本地智能素材库与运营日历
 
-把照片、视频、音频、文稿、社交平台收藏和 AI 对话要点放在一起。搜「未排期的探店视频」，预览原件，再把选中的素材加入运营日历。
+在电脑浏览器右键收藏文章，回到本地按原句找到它。把参考图文、照片和 AI 会话要点放进同一个选题，再到运营日历安排各平台的发布时间。
 
 **默认本机保存，日常整理和本地搜索无需将素材上传到云端。**
 
 产品主页　[https://xiaomamua.github.io/wisdom-lib/](https://xiaomamua.github.io/wisdom-lib/)
 
-[图文使用手册](./GUIDE.md) · [在线阅读](https://xiaomamua.github.io/wisdom-lib/guide.html) · [GitHub 最新版](https://github.com/xiaomamua/wisdom-lib/releases/latest) · [CNB 发行页](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/tag/v1.2.1)
+[图文使用手册](./GUIDE.md) · [在线阅读](https://xiaomamua.github.io/wisdom-lib/guide.html) · [GitHub 最新版](https://github.com/xiaomamua/wisdom-lib/releases/latest) · [CNB 发行页](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/tag/v1.2.2)
 
 ## 下载
 
 | 平台 | 大小 | CNB 下载 | GitHub 下载 |
 | --- | --- | --- | --- |
-| macOS · Apple 芯片 | 191.0 MiB | [下载 ZIP](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.2.1/WisdomLib-macOS-arm64.zip) | [下载 ZIP](https://github.com/xiaomamua/wisdom-lib/releases/download/v1.2.1/WisdomLib-macOS-arm64.zip) |
-| Windows · x64 | 180.2 MiB | [下载 EXE](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.2.1/WisdomLib-Setup-Windows-x64.exe) | [下载 EXE](https://github.com/xiaomamua/wisdom-lib/releases/download/v1.2.1/WisdomLib-Setup-Windows-x64.exe) |
-| Android · ARM64 | 211.3 MiB | [下载 APK](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.2.1/WisdomLib-Android-arm64.apk) | [下载 APK](https://github.com/xiaomamua/wisdom-lib/releases/download/v1.2.1/WisdomLib-Android-arm64.apk) |
+| macOS · Apple 芯片 | 191.0 MiB | [下载 ZIP](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.2.2/WisdomLib-macOS-arm64.zip) | [下载 ZIP](https://github.com/xiaomamua/wisdom-lib/releases/download/v1.2.2/WisdomLib-macOS-arm64.zip) |
+| Windows · x64 | 180.4 MiB | [下载 EXE](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.2.2/WisdomLib-Setup-Windows-x64.exe) | [下载 EXE](https://github.com/xiaomamua/wisdom-lib/releases/download/v1.2.2/WisdomLib-Setup-Windows-x64.exe) |
+| Android · ARM64 | 211.3 MiB | [下载 APK](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.2.2/WisdomLib-Android-arm64.apk) | [下载 APK](https://github.com/xiaomamua/wisdom-lib/releases/download/v1.2.2/WisdomLib-Android-arm64.apk) |
 
 **首次安装**　在[下载页](https://xiaomamua.github.io/wisdom-lib/#download)选择平台，默认从 CNB 下载完整安装包，也可切换到 GitHub。
 
 Windows 可在安装向导点「浏览」选择位置，升级默认沿用上次目录。macOS 需使用 Apple 芯片。Android 稳定版与旧试用版各自保存数据，先导出旧版资料。iPhone 暂未开放下载。
 
-**Android 升级**时如果旧版提示保存失败，可用浏览器[下载完整 APK](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.2.1/WisdomLib-Android-arm64.apk)。先备份资料，核对校验值后直接覆盖安装，无需卸载原稳定版。
+**Android 升级**时如果旧版提示保存失败，可用浏览器[下载完整 APK](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.2.2/WisdomLib-Android-arm64.apk)。先备份资料，核对校验值后直接覆盖安装，无需卸载原稳定版。
 
-[安装与升级](https://xiaomamua.github.io/wisdom-lib/guide.html#install) · [下载 SHA256SUMS](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.2.1/SHA256SUMS) · [v1.2.1 发行说明](https://github.com/xiaomamua/wisdom-lib/releases/tag/v1.2.1)
+[安装与升级](https://xiaomamua.github.io/wisdom-lib/guide.html#install) · [下载 SHA256SUMS](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.2.2/SHA256SUMS) · [v1.2.2 发行说明](https://github.com/xiaomamua/wisdom-lib/releases/tag/v1.2.2)
 
 > 安装前请备份重要资料，并核对来源和完整文件的 SHA-256。macOS 包为本机签名，尚未经过 Apple 公证。Windows 安装程序尚无发布者签名。
+
+## 右键收藏一篇文章
+
+1. 在桌面端[安装并配对浏览器扩展](https://xiaomamua.github.io/wisdom-lib/guide.html#extension)。Chrome 或 Edge 中，在文章空白处右键选择「收藏图文到 WisdomLib」。也可以只存选中文字、图片或链接。
+2. 打开「网页收藏」认主图、读正文。已保存的正文支持离线阅读与原句搜索。列表页通常只留链接。[了解补全与撤销](https://xiaomamua.github.io/wisdom-lib/guide.html#web)
+3. 从阅读区点「加入选题」或「加入排期」。打开「选题池」用「同篇再排」给不同平台安排时间。实际发布由你在相应平台完成。
+
+[看三步示例](https://xiaomamua.github.io/wisdom-lib/#capture) · [今天、素材库、选题池与运营日历](https://xiaomamua.github.io/wisdom-lib/guide.html#workspace)
 
 ## 授权与价格
 
@@ -78,7 +86,7 @@ Windows 可在安装向导点「浏览」选择位置，升级默认沿用上次
 | [深度搜索](https://xiaomamua.github.io/wisdom-lib/guide.html#search) | 从画面、文稿和跨项目对话里找线索，点结果回到原文件或讨论。 |
 | [浏览器扩展](https://xiaomamua.github.io/wisdom-lib/guide.html#extension) | 从电脑端「归集 → 浏览器扩展」开始，确认安装和配对后，可收藏网页、图片、摘录及已加载的 AI 会话。 |
 | [中转站与项目工作台](https://xiaomamua.github.io/wisdom-lib/guide.html#project) | 让照片、参考链接、文案和相关会话并排出现，按故事和流程安排工作，再把项目交接给协作者。 |
-| [智能体接入](https://xiaomamua.github.io/wisdom-lib/guide.html#agents) | 使用已登录的本地命令行工具，或为内置智能体配置模型供应商。预览任务后交给选中的智能体整理，或换一个智能体接着聊。 |
+| [智能体接入](https://xiaomamua.github.io/wisdom-lib/guide.html#agents) | 可为 WorkBuddy、DeepSeek Harness、Qoder 等生成本机 MCP 配置。连接器默认关闭，请按项目授权。也可以使用已登录的本地命令行工具或配置模型供应商。 |
 
 ![先在中转站核对两份选中的文件](./tray.jpg)
 
@@ -108,9 +116,9 @@ Windows 可在安装向导点「浏览」选择位置，升级默认沿用上次
 
 ## 本版更新
 
-- 右键收藏网页图文、摘录、图片和链接。列表只保存入口，评论和推荐不再混入新收藏的正文。
-- 网页图文可按原句搜索。搜索后点开卡片，方向键、空格、Esc 和全局搜索快捷键恢复正常。
-- 登记和更正作品时会检查链接格式，避免无效地址写入发布记录和日历。
-- 浏览器扩展已更换签名，原 CRX 用户请重新安装扩展并与素材库配对。
+- 改进网页图文收藏。平铺列表和带署名的卡片列表只留入口，避免把多条摘要合成文章。
+- 按原句找到文章后，可用方向键切换预览、空格阅读全文、Esc 返回。修复切换页面后全局搜索失去焦点的问题。
+- 附近设备列表连续 5 秒为空时会自动重试一次，沿用原来的可见截止时间。双方需在允许互访的局域网内开启可见。
+- 浏览器扩展更新到 0.21.3。请在桌面端获取新版扩展，更新浏览器中的扩展后刷新原网页。旧收藏保持原样。
 
 本仓库提供应用下载、说明、签名更新信息和静态页面。发行标签归档只包含发布说明与校验值。截图来自隔离测试库，照片使用 [Unsplash 样片](https://unsplash.com/license)。应用首次打开不会写入演示数据。

@@ -29,7 +29,7 @@ header{background:#000;border-bottom:1px solid #ffffff21}.bar,.brand,footer{disp
 .eyebrow{color:var(--blue);font-size:14px;font-weight:620;letter-spacing:.02em}
 .intro h1{margin:0 0 11px}.intro p:last-child{max-width:30em;color:#e7f3ff;text-wrap:balance;font-size:clamp(15px,1.8vw,18px)}
 .layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(42px,8vw,105px);padding-block:54px}
-nav{align-self:start;position:sticky;top:28px;scroll-margin-top:24px}
+nav{align-self:start;position:sticky;top:28px;max-height:calc(100vh - 56px);overflow-y:auto;padding-left:8px;margin-left:-8px;scroll-margin-top:24px}
 nav p{font-size:14px;color:var(--muted);margin-bottom:10px;font-weight:600}
 nav a{display:flex;align-items:center;gap:13px;padding:9px 12px;margin-left:-12px;color:var(--ink);border-radius:9px;font-size:15px}
 nav span{color:#5d6b82;font-size:12px;font-variant-numeric:tabular-nums}
@@ -43,10 +43,10 @@ b{font-size:17px;font-weight:650}li p{color:#414f68;margin-top:2px}
 figure{margin:29px 0 0}figure img{border-radius:11px;box-shadow:0 8px 25px #172c550d,0 0 0 1px #172c5519}
 figcaption,.up,footer{font-size:14px}figcaption{margin-top:11px;text-align:center;color:var(--muted)}.up{display:inline-block;margin-top:22px}
 footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted);flex-wrap:wrap;gap:12px}
-@media(max-height:700px){nav{position:static}}
+@media(max-height:700px){nav{position:static;max-height:none;overflow:visible}}
 @media(max-width:760px){
 .bar{min-height:54px}.intro{background-position:0 0,52% 72%;background-image:linear-gradient(#0005,#000b),url('./alpine.jpg')}.brand{font-size:19px;gap:7px}.brand img{width:28px;height:28px}.wrap{max-width:590px}
-.layout{display:block;padding:29px 0 42px}nav{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 6px;padding:0 0 26px;margin-bottom:32px;border-bottom:1px solid var(--line)}
+.layout{display:block;padding:29px 0 42px}nav{position:static;max-height:none;overflow:visible;margin-left:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 6px;padding:0 0 26px;margin-bottom:32px;border-bottom:1px solid var(--line)}
 nav p{grid-column:1/-1;margin:0}nav a{gap:8px;padding:8px;margin-left:-8px;font-size:14px}
 li{padding-left:34px;margin-bottom:19px}li:before{width:24px;line-height:24px;top:3px;font-size:13px}
 section+section{margin-top:30px;padding-top:30px}h2{margin-bottom:21px}
@@ -59,6 +59,7 @@ section+section{margin-top:30px;padding-top:30px}h2{margin-bottom:21px}
   }
 }
 @media(forced-colors:active){.intro{background:Canvas;color:CanvasText}}
+.intro a{color:inherit;text-decoration:underline;text-underline-offset:4px}
 </style>
 </head>
 <body>
@@ -66,23 +67,25 @@ section+section{margin-top:30px;padding-top:30px}h2{margin-bottom:21px}
 <main>
 <div class="intro"><div class="wrap">
 <h1>使用手册</h1>
-<p>导入一段文件名带「探店」的视频，搜「未排期的探店视频」，再点「加入排期」安排发布时间。</p>
+<p>从<a href="#extension">安装扩展</a>开始，试一次<a href="#web">右键收藏和离线阅读</a>，再把文章加入选题。</p>
 </div></div>
 <div class="wrap layout">
 <nav id="contents" aria-label="手册目录"><p>按任务查找</p>
 <a href="#install"><span>01</span>安装与升级</a>
-<a href="#library"><span>02</span>添加素材</a>
-<a href="#capture"><span>03</span>收藏与 AI 要点</a>
-<a href="#search"><span>04</span>智能搜索</a>
-<a href="#calendar"><span>05</span>运营日历</a>
-<a href="#organize"><span>06</span>时间线与整理</a>
-<a href="#extension"><span>07</span>浏览器扩展</a>
-<a href="#agents"><span>08</span>智能体接入</a>
-<a href="#project"><span>09</span>中转站与项目</a>
-<a href="#privacy"><span>10</span>数据安全</a>
-<a href="#transfer"><span>11</span>直传与同步</a>
-<a href="#help"><span>12</span>帮助与快捷键</a>
-<a href="#license"><span>13</span>授权与价格</a>
+<a href="#workspace"><span>02</span>桌面导航</a>
+<a href="#web"><span>03</span>网页图文</a>
+<a href="#library"><span>04</span>添加素材</a>
+<a href="#capture"><span>05</span>收藏与 AI 要点</a>
+<a href="#search"><span>06</span>智能搜索</a>
+<a href="#calendar"><span>07</span>运营日历</a>
+<a href="#organize"><span>08</span>时间线与整理</a>
+<a href="#extension"><span>09</span>浏览器扩展</a>
+<a href="#agents"><span>10</span>智能体接入</a>
+<a href="#project"><span>11</span>中转站与项目</a>
+<a href="#privacy"><span>12</span>数据安全</a>
+<a href="#transfer"><span>13</span>直传与同步</a>
+<a href="#help"><span>14</span>帮助与快捷键</a>
+<a href="#license"><span>15</span>授权与价格</a>
 </nav>
 <article>
 <section id="install"><p class="eyebrow">01　安装与升级</p>
@@ -94,7 +97,25 @@ section+section{margin-top:30px;padding-top:30px}h2{margin-bottom:21px}
 </ol>
 <div role="note">升级前备份重要资料。Mac 版尚未经过 Apple 公证，Windows 安装程序尚无发布者签名。请核对发行页上的 SHA-256。遇到系统拦截时保留安全保护。iPhone 暂未开放下载。</div>
 <a class="up" href="#contents">回到目录 ↑</a></section>
-<section id="library"><p class="eyebrow">02　添加素材</p>
+<section id="workspace"><p class="eyebrow">02　桌面导航</p>
+<h2>从「今天」开始一天的创作</h2><ol>
+<li><b>切换工作区</b><p>左侧依次是「今天」「素材库」「选题池」「运营日历」。在「今天」存想法、查待办，素材库找参考，选题池看哪些还没排期，日历核对各平台的安排。</p></li>
+<li><b>调整常用入口</b><p>「常用」默认列出最近添加、星标、网页收藏和 AI 会话。可以折叠、取消固定或恢复默认。取消固定只会移除入口，素材仍保留在库里。</p></li>
+<li><b>找回文件夹和项目</b><p>打开素材库的「浏览目录」展开文件夹，按顶部类型筛选网页图文、摘录或链接。「更多工具」里有项目工作台、连接器和传输与同步。</p></li>
+</ol>
+<div role="note">桌面顶栏可以全库搜索。窗口较窄时用搜索按钮，或直接按 Mac 的 ⌘K、Windows 的 Ctrl+K。</div>
+<a class="up" href="#contents">回到目录 ↑</a></section>
+<section id="web"><p class="eyebrow">03　网页图文</p>
+<h2>从右键收藏到离线阅读</h2><ol>
+<li><b>先配对桌面端</b><p>在「归集 → 浏览器扩展」安装或更新扩展，回到桌面端核对当前库并允许连接。更新后重新载入原网页。下面以 Chrome 和 Edge 为例。</p></li>
+<li><b>按对象选择命令</b><p>在文章空白处右键选「收藏图文到 WisdomLib」，可读正文和可用主图会放入同一张卡。也可以选中文字后点「收藏选中文字」，右键图片选「收藏这张图片」，或在链接上选择「仅存链接」。需要改标题、目录或备注时，选「编辑后收藏」。</p></li>
+<li><b>核对结果与撤销</b><p>看到「已收藏图文」或「已收藏正文」后，到「网页收藏」查看。在回执提供「撤销」时可以撤销本次操作。若提示未连接，检查桌面端和当前库，再按提示重试。重复收藏同一篇已识别的文章会提示已收藏。遇到可补全的旧书签时，按提示核对后再补全。</p></li>
+<li><b>按原句找回</b><p>在素材库搜索正文中的几个字，或用 ⌘K、Ctrl+K 搜全库。打开结果，在右侧阅读已保存的内容。无主图时看文字摘要。按空格打开预览，Esc 退出当前层。</p></li>
+<li><b>把参考放进选题</b><p>在阅读区点「加入选题」，选已有选题并核对关联。时间和平台已经确定时，也可以点「加入排期」。如需保存 AI 对话，请使用「收录 AI 会话」，先确认消息范围。</p></li>
+</ol>
+<div role="note">列表页或无法提取正文时通常只保存链接，打开原站仍需联网。来源地址可能已精简。更新扩展不会改写以往的收藏。</div>
+<a class="up" href="#contents">回到目录 ↑</a></section>
+<section id="library"><p class="eyebrow">04　添加素材</p>
 <h2>把照片、视频、音频和文稿放进素材库</h2><ol>
 <li><b>选文件或文件夹</b><p>空库点「添加文件」。已有素材时，点「归集 → 选择文件」或「选择文件夹」。电脑也可以直接拖入文件和文件夹，手机可点「从相册选择」。</p></li>
 <li><b>预览后再写入</b><p>需要补选就点「继续添加」。核对目标路径和冲突提示，再点「确认归集」。复制会占用空间，源文件保留在原处，文件夹保留层级。目标路径已有相同内容会复用，冲突项会跳过。</p></li>
@@ -105,7 +126,7 @@ section+section{margin-top:30px;padding-top:30px}h2{margin-bottom:21px}
 <div role="note">已经有 WisdomLib 素材库时，直接切换到它的根目录。新库从空白开始，网页里的示例照片不会进入你的文件夹。</div>
 <figure><a href="./library.jpg"><img src="./library.jpg" loading="lazy" width="1960" height="1290" alt="在图片视图查看原件、星级和标签"></a><figcaption>在图片视图查看原件、星级和标签</figcaption></figure>
 <a class="up" href="#contents">回到目录 ↑</a></section>
-<section id="capture"><p class="eyebrow">03　收藏与 AI 要点</p>
+<section id="capture"><p class="eyebrow">05　收藏与 AI 要点</p>
 <h2>留下一篇参考文案或一句对话结论</h2><ol>
 <li><b>粘贴社交平台分享内容</b><p>复制小红书、抖音等平台的分享文字和链接，打开「归集 → 粘贴收藏」。在「网页文案」核对平台、文字和链接后点「保存」，到「网页收藏」查看。无需安装扩展。</p></li>
 <li><b>保留关键段落</b><p>粘贴收藏只保存你提供的文案和第一个链接，不自动抓取原帖。链接会去掉参数和片段，部分原帖还需要登录。建议一起粘贴希望日后能读到的段落。</p></li>
@@ -114,49 +135,52 @@ section+section{margin-top:30px;padding-top:30px}h2{margin-bottom:21px}
 </ol>
 <div role="note">自动归集按来源开启。可在「归集 → 更多归集方式 → 来源与许可」调整范围或暂停来源。保存前删去不想留下的内容，网盘目录里的资料可能随目录同步。</div>
 <a class="up" href="#contents">回到目录 ↑</a></section>
-<section id="search"><p class="eyebrow">04　智能搜索</p>
+<section id="search"><p class="eyebrow">06　智能搜索</p>
 <h2>用时间、平台和内容找素材</h2><ol>
 <li><b>说出你记得的线索</b><p>在顶栏输入文件名、#标签或一句描述。也可以点「智能搜索」，电脑按 ⌘K 或 Ctrl+K，手机点「搜索选项 → 快速搜索」。看一下识别出的条件，若想按原文查找，点「普通搜索」。</p></li>
 <li><b>找收藏、录音和对话</b><p>试试「上个月收藏的小红书咖啡店文案」「最近保存的录音」或「上次 AI 给我的视频脚本」。只搜索已保存的内容。「最近」默认含今天在内的近 7 天，网页收藏优先用收藏时间，其他文件按修改时间。</p></li>
 <li><b>找还没安排发布的视频</b><p>输入「未排期的探店视频」。点结果预览原件，或点「在素材库中查看全部结果」继续多选。「未使用」只核对未归档项目中的排期，包含已完成安排。项目内仅核对当前项目，无法判断是否曾在其他平台使用。</p></li>
 <li><b>找相关照片</b><p>输入「蓝色背景的国风壁纸」，会按整张图的主色和「国风」筛选，无法单独判断背景。等本机建立索引后，还可搜「水」或「日落时的湖面」，也能用参考图以图搜图。</p></li>
 <li><b>跨项目找决定</b><p>开通高级功能后，在「搜索选项」打开「深度搜索」，试着搜「咖啡店开业的文案和配色」。用来源、时间和类型缩小范围，从结果回到原文件、对话或项目。</p></li>
-<li><b>补建索引</b><p>大量导入后，缩略图、主色和索引会逐步补齐。结果不全时先回到「全部文件」并清掉筛选条件，再点「搜索选项 → 离线索引」查看进度，按需补建文稿或视频索引。</p></li>
+<li><b>补建索引</b><p>大量导入后，缩略图、主色和索引会逐步补齐。结果不全时先回到「全部素材」并清掉筛选条件，再点「搜索选项 → 离线索引」查看进度，按需补建文稿或视频索引。</p></li>
 </ol>
 <div role="note">本机使用 BGE 和 Chinese-CLIP 生成向量。清理 AI 索引会影响相关性搜索，保留原件。索引预算只计算这一部分数据，原件、模型和其他数据库另计。</div>
 <figure><a href="./search.jpg"><img src="./search.jpg" loading="lazy" width="1960" height="1290" alt="在项目里搜「水」，从不同文件夹选出湖面、海滩和海浪"></a><figcaption>在项目里搜「水」，从不同文件夹选出湖面、海滩和海浪</figcaption></figure>
 <a class="up" href="#contents">回到目录 ↑</a></section>
-<section id="calendar"><p class="eyebrow">05　运营日历</p>
-<h2>给周末的探店视频安排发布时间</h2><ol>
+<section id="calendar"><p class="eyebrow">07　运营日历</p>
+<h2>把一个选题排到不同平台</h2><ol>
+<li><b>先存选题</b><p>在「今天」点「存选题」，写下标题与想法。日期未定时选「暂不排期」，之后从「选题池」继续。</p></li>
+<li><b>同篇再排</b><p>先给一个平台安排日期和时间。需要换平台或内容形式时，从「选题池」选「同篇再排」，核对平台、形式和日期。发布后给相应的安排登记作品链接。</p></li>
 <li><b>选素材或先定日期</b><p>选中 1 至 12 份本机可用、状态正常的素材，点「文件操作 → 加入排期」或多选工具栏里的「加入排期」。还没有素材时，打开「运营日历」，点日期和「新建安排」。窄屏下从「归集 → 运营日历」进入。</p></li>
 <li><b>添加到日历</b><p>输入「周末探店视频」，确认日期。发布时间和发布平台可以留空。第一次可保留默认项目「内容运营」，点「添加到日历」时自动创建。从素材库发起时，保存后可点「查看日历」。只看一个项目时，从项目内的「故事与排期 → 运营日历」进入，新建的安排自动归入当前项目。</p></li>
 <li><b>核对素材和进度</b><p>切换「月」或「周」，点素材数量，再点文件路径预览原件。可拖到其他日期或点「改期」。在「编辑安排」切换「待制作」「待发布」「已发布」。打开「只看待办」可隐藏已完成安排。</p></li>
 </ol>
 <div role="note">日历记录发布计划，实际发布需要你在相应平台完成。已归档项目的安排会从日历隐藏。</div>
 <a class="up" href="#contents">回到目录 ↑</a></section>
-<section id="organize"><p class="eyebrow">06　时间线与整理</p>
+<section id="organize"><p class="eyebrow">08　时间线与整理</p>
 <h2>选择适合当前任务的视图</h2><ol>
-<li><b>确认文件在哪里</b><p>「全部文件」按真实目录浏览。想按时间回看，就切到「时间线」，按年、月、日查看。在应用外改了文件，可开启「监听目录变动」合并刷新，或点「重新扫描并核验」。</p></li>
+<li><b>确认文件在哪里</b><p>在素材库里点「浏览目录」查看文件夹。想按时间回看，就切到「时间线」，按年、月、日查看。在应用外改了文件，可开启「监听目录变动」合并刷新，或点「重新扫描并核验」。</p></li>
 <li><b>反复查看同一类内容</b><p>把常用的标签、类型或星级条件保存为「智能合集」。符合条件的新素材会一起出现。</p></li>
 <li><b>批量整理</b><p>选中本次范围，打开「智能整理」。逐项核对分类、标签和位置建议，跳过不合适的项目，再确认应用。</p></li>
 <li><b>找回误删文件</b><p>进入「归集 → 更多归集方式 → 最近删除」，检查记录和原位置，再选择恢复。只想从项目里拿掉某个素材时，请移除关联。</p></li>
 </ol>
 <a class="up" href="#contents">回到目录 ↑</a></section>
-<section id="extension"><p class="eyebrow">07　浏览器扩展</p>
+<section id="extension"><p class="eyebrow">09　浏览器扩展</p>
 <h2>从电脑浏览器收藏网页、图片和会话</h2><ol>
 <li><b>选择浏览器</b><p>打开「归集 → 浏览器扩展」，核对选中的浏览器。支持本地扩展包的浏览器可点「一键发起安装」，在浏览器中确认。若没有提示，点「备用方式」。</p></li>
 <li><b>Safari</b><p>Mac 版内置扩展。点「启用 Safari 扩展」，在 Safari 设置里确认启用。本机签名的应用可能受系统限制，无法启用时仍可使用「粘贴收藏」。</p></li>
 <li><b>Chrome 和 Edge</b><p>本地版可点「一键准备安装」定位扩展并复制路径。在浏览器的扩展管理页打开开发者模式，将已选中的扩展目录拖入页面。请核对扩展来源后再确认。</p></li>
 <li><b>Firefox</b><p>准备本地扩展后，在 Firefox 中点「临时载入附加组件」，粘贴已复制的 manifest.json 路径。重启浏览器后需重新载入。</p></li>
 <li><b>允许本机配对</b><p>启用扩展后，回到 WisdomLib 核对连接请求，点「允许」。只批准自己发起的请求。</p></li>
-<li><b>核对收藏范围</b><p>打开要保留的网页，点击扩展，选择网页正文、图片、摘录或已加载的 AI 会话。确认标题和来源后保存。需要更早的对话时，先在网页上加载那部分消息。</p></li>
+<li><b>右键收藏或打开面板</b><p>Chrome 和 Edge 配对成功后，可在文章空白处右键选择「收藏图文到 WisdomLib」。需要编辑或核对 AI 会话时打开扩展面板。只收录已加载且可读取的消息。没有对应右键命令时，仍可用扩展面板。</p></li>
 <li><b>手机查看</b><p>可在扩展里导出 .wisdomclip 收藏包，传到手机后通过「归集 → 更多归集方式 → 打开网页收藏包」预览并保存。</p></li>
 </ol>
 <div role="note">安装和启用需要浏览器确认。仅保存分享文字、链接或 AI 要点时，可直接使用「归集 → 粘贴收藏」。</div>
 <a class="up" href="#contents">回到目录 ↑</a></section>
-<section id="agents"><p class="eyebrow">08　智能体接入</p>
+<section id="agents"><p class="eyebrow">10　智能体接入</p>
 <h2>选择谁来协助检索和整理</h2><ol>
 <li><b>只用本机</b><p>基础文件管理和本机索引检索无需填写 API 密钥。资料需要保密时，可以保持离线处理。</p></li>
+<li><b>连接创作项目</b><p>在桌面「更多工具」打开连接器。按项目选择授权范围，为 WorkBuddy、DeepSeek Harness、Qoder 等生成本机 MCP 配置。按目标工具的接入说明配置并验证。连接器默认关闭，可随时停用。</p></li>
 <li><b>使用本地智能体</b><p>打开「智能体与供应商 → 本地智能体」，点「重新检测」。选择已安装并已登录的命令行工具，如 Codex 或 Claude Code。可从工具右侧的「…」选择「测试连接」，确认它能响应。</p></li>
 <li><b>Windows 找不到应用</b><p>用安装工具时的同一账户打开 WisdomLib。点「重新检测」，检查商店、独立安装和 npm 等常用位置。如果仍然没有出现，点文件夹图标「选择智能体安装目录」，选择程序目录或存放命令的 bin 文件夹。</p></li>
 <li><b>看懂桌面版状态</b><p>看到「已安装桌面版」说明软件已被识别。ChatGPT 需要可用的内置 Codex 才能直接接收任务，也可以从中转站复制内容到桌面应用。WorkBuddy 需要相应的内置命令，部分版本还需要 Node.js。也可以选择独立的 Codex 或 CodeBuddy。</p></li>
@@ -165,7 +189,7 @@ section+section{margin-top:30px;padding-top:30px}h2{margin-bottom:21px}
 </ol>
 <div role="note">本地安装的智能体仍可能连接其服务商、保存会话或产生费用。发送前确认提供方、文字、图片和附件范围。</div>
 <a class="up" href="#contents">回到目录 ↑</a></section>
-<section id="project"><p class="eyebrow">09　中转站与项目</p>
+<section id="project"><p class="eyebrow">11　中转站与项目</p>
 <h2>为一期山野影像选封面</h2><ol>
 <li><b>跨文件夹挑选</b><p>在不同文件夹里多选照片、拍摄清单和参考对话，右键「加入中转站」。手机用多选操作。</p></li>
 <li><b>把原件关联到项目</b><p>打开中转站，复核清单并选择加入项目。选择「关联原件」可以让不同项目共用文件，需要独立修改时选择「保存项目副本」。</p></li>
@@ -175,7 +199,7 @@ section+section{margin-top:30px;padding-top:30px}h2{margin-bottom:21px}
 <div role="note">移出中转站或移除项目关联会保留原件。项目记录保存在对应的本机资料中，跨设备带走项目请使用交接包。</div>
 <figure><a href="./project.jpg"><img src="./project.jpg" loading="lazy" width="1960" height="1290" alt="在项目工作台把拍摄清单和候选封面放在同一个项目里"></a><figcaption>在项目工作台把拍摄清单和候选封面放在同一个项目里</figcaption></figure>
 <a class="up" href="#contents">回到目录 ↑</a></section>
-<section id="privacy"><p class="eyebrow">10　数据安全</p>
+<section id="privacy"><p class="eyebrow">12　数据安全</p>
 <h2>决定哪些内容可以离开设备</h2><ol>
 <li><b>留在本机</b><p>把素材库放在没有云盘托管的本地目录。浏览、标星、建索引和本机语义搜索默认在设备上完成。WisdomLib 不会自动把素材和对话上传到云端。</p></li>
 <li><b>查看自动归集范围</b><p>在「来源与许可」逐项检查会话和网页来源。只开启需要的来源，敏感内容不加入同步目录。关闭归集会停止后续采集，已保存的内容仍在库里。</p></li>
@@ -184,7 +208,7 @@ section+section{margin-top:30px;padding-top:30px}h2{margin-bottom:21px}
 </ol>
 <div role="note">检查更新会联系所选的发布平台获取版本信息，无需上传素材。同步和直传会在另一处生成文件副本，不能替代独立备份。</div>
 <a class="up" href="#contents">回到目录 ↑</a></section>
-<section id="transfer"><p class="eyebrow">11　直传与同步</p>
+<section id="transfer"><p class="eyebrow">13　直传与同步</p>
 <h2>在另一台设备继续使用</h2><ol>
 <li><b>附近设备直传</b><p>让两台设备连接同一局域网，打开「局域网直传」并允许访问本地网络。接收端进入接收状态，发送端选择文件和附近设备。</p></li>
 <li><b>核对配对信息</b><p>确认两端显示的配对信息相符，再接受传输。保持应用打开，完成后在收件箱核对文件。找不到设备时检查访客网络隔离。</p></li>
@@ -194,15 +218,15 @@ section+section{margin-top:30px;padding-top:30px}h2{margin-bottom:21px}
 <div role="note">一个目录同时只用一种同步方式。云盘可能同步你的删除操作，首次同步前另存备份。</div>
 <figure><a href="./nearby.jpg"><img src="./nearby.jpg" loading="lazy" width="2180" height="1400" alt="电脑和手机在局域网中完成配对，选择要传输的内容"></a><figcaption>电脑和手机在局域网中完成配对，选择要传输的内容</figcaption></figure>
 <a class="up" href="#contents">回到目录 ↑</a></section>
-<section id="help"><p class="eyebrow">12　帮助与快捷键</p>
+<section id="help"><p class="eyebrow">14　帮助与快捷键</p>
 <h2>从应用里打开教程</h2><ol>
-<li><b>查看任务步骤</b><p>电脑端按 F1 或点击左下角「使用教程」。手机端点「归集 → 更多归集方式 → 使用教程」。输入「项目」「恢复」等关键词，可以直接进入相应操作。</p></li>
+<li><b>查看任务步骤</b><p>电脑端按 F1 打开「使用教程」。手机端点「归集 → 更多归集方式 → 使用教程」。输入「项目」「恢复」等关键词，可以直接进入相应操作。</p></li>
 <li><b>快速搜索</b><p>Mac 用 ⌘K，Windows 用 Ctrl+K。Mac 应用运行且快捷键注册成功后，还可以在其他应用里按 ⌥⇧空格。</p></li>
 <li><b>深度搜索</b><p>Mac 用 ⇧⌘K，Windows 用 Ctrl+Shift+K。需要联想查找、跨项目比对或回看相关对话时使用。</p></li>
 </ol>
 <figure><a href="./guide.jpg"><img src="./guide.jpg" loading="lazy" width="1960" height="1290" alt="内置使用教程可按任务搜索，也能直接打开对应功能"></a><figcaption>内置使用教程可按任务搜索，也能直接打开对应功能</figcaption></figure>
 <a class="up" href="#contents">回到目录 ↑</a></section>
-<section id="license"><p class="eyebrow">13　授权与价格</p>
+<section id="license"><p class="eyebrow">15　授权与价格</p>
 <h2>申请、激活和续期</h2><ol>
 <li><b>基础功能持续免费</b><p>本地文件管理、浏览、基础搜索和导出始终免费。高级功能包括跨项目与会话深度搜索、智能整理与 AI 排序、智能体接续与素材发送。</p></li>
 <li><b>选择高级授权</b><p>15 天免费体验 · 月度 ¥19 · 季度 ¥49 · 年度 ¥99 · 买断 ¥199。每份授权限一台设备，每台可体验一次。有效期从签发时起算，以激活码为准。续期保留剩余时间，不自动扣费。</p></li>
@@ -217,6 +241,6 @@ section+section{margin-top:30px;padding-top:30px}h2{margin-bottom:21px}
 </article>
 </div>
 </main>
-<footer class="wrap"><a href="./">← 返回产品主页</a><span>WisdomLib v1.2.1 · 电脑按 F1 查看教程</span></footer>
+<footer class="wrap"><a href="./">← 返回产品主页</a><span>WisdomLib v1.2.2 · 电脑按 F1 查看教程</span></footer>
 </body>
 </html>
