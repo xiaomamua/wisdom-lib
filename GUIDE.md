@@ -138,4 +138,4 @@
 
 > 买断码在绑定的设备上长期有效。自选 AI 服务和网盘的费用由相应服务商收取。
 
-WisdomLib v1.1.0　·　[GitHub 最新版](https://github.com/xiaomamua/wisdom-lib/releases/latest) · [CNB 最新版](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/latest) · [产品主页](https://xiaomamua.github.io/wisdom-lib/)
+WisdomLib v1.2.1　·　[GitHub 最新版](https://github.com/xiaomamua/wisdom-lib/releases/latest) · [CNB 最新版](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/latest) · [产品主页](https://xiaomamua.github.io/wisdom-lib/)

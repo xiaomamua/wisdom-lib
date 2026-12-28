@@ -8,23 +8,23 @@
 
 产品主页　[https://xiaomamua.github.io/wisdom-lib/](https://xiaomamua.github.io/wisdom-lib/)
 
-[图文使用手册](./GUIDE.md) · [在线阅读](https://xiaomamua.github.io/wisdom-lib/guide.html) · [GitHub 最新版](https://github.com/xiaomamua/wisdom-lib/releases/latest) · [CNB 发行页](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/tag/v1.1.0)
+[图文使用手册](./GUIDE.md) · [在线阅读](https://xiaomamua.github.io/wisdom-lib/guide.html) · [GitHub 最新版](https://github.com/xiaomamua/wisdom-lib/releases/latest) · [CNB 发行页](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/tag/v1.2.1)
 
 ## 下载
 
 | 平台 | 大小 | CNB 下载 | GitHub 下载 |
 | --- | --- | --- | --- |
-| macOS · Apple 芯片 | 190.3 MiB | [下载 ZIP](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.1.0/WisdomLib-macOS-arm64.zip) | [下载 ZIP](https://github.com/xiaomamua/wisdom-lib/releases/download/v1.1.0/WisdomLib-macOS-arm64.zip) |
-| Windows · x64 | 179.6 MiB | [下载 EXE](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.1.0/WisdomLib-Setup-Windows-x64.exe) | [下载 EXE](https://github.com/xiaomamua/wisdom-lib/releases/download/v1.1.0/WisdomLib-Setup-Windows-x64.exe) |
-| Android · ARM64 | 210.1 MiB | [下载 APK](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.1.0/WisdomLib-Android-arm64.apk) | [下载 APK](https://github.com/xiaomamua/wisdom-lib/releases/download/v1.1.0/WisdomLib-Android-arm64.apk) |
+| macOS · Apple 芯片 | 191.0 MiB | [下载 ZIP](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.2.1/WisdomLib-macOS-arm64.zip) | [下载 ZIP](https://github.com/xiaomamua/wisdom-lib/releases/download/v1.2.1/WisdomLib-macOS-arm64.zip) |
+| Windows · x64 | 180.2 MiB | [下载 EXE](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.2.1/WisdomLib-Setup-Windows-x64.exe) | [下载 EXE](https://github.com/xiaomamua/wisdom-lib/releases/download/v1.2.1/WisdomLib-Setup-Windows-x64.exe) |
+| Android · ARM64 | 211.3 MiB | [下载 APK](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.2.1/WisdomLib-Android-arm64.apk) | [下载 APK](https://github.com/xiaomamua/wisdom-lib/releases/download/v1.2.1/WisdomLib-Android-arm64.apk) |
 
 **首次安装**　在[下载页](https://xiaomamua.github.io/wisdom-lib/#download)选择平台，默认从 CNB 下载完整安装包，也可切换到 GitHub。
 
 Windows 可在安装向导点「浏览」选择位置，升级默认沿用上次目录。macOS 需使用 Apple 芯片。Android 稳定版与旧试用版各自保存数据，先导出旧版资料。iPhone 暂未开放下载。
 
-**Android 升级**时如果旧版提示保存失败，可用浏览器[下载完整 APK](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.1.0/WisdomLib-Android-arm64.apk)。先备份资料，核对校验值后直接覆盖安装，无需卸载原稳定版。
+**Android 升级**时如果旧版提示保存失败，可用浏览器[下载完整 APK](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.2.1/WisdomLib-Android-arm64.apk)。先备份资料，核对校验值后直接覆盖安装，无需卸载原稳定版。
 
-[安装与升级](https://xiaomamua.github.io/wisdom-lib/guide.html#install) · [下载 SHA256SUMS](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.1.0/SHA256SUMS) · [v1.1.0 发行说明](https://github.com/xiaomamua/wisdom-lib/releases/tag/v1.1.0)
+[安装与升级](https://xiaomamua.github.io/wisdom-lib/guide.html#install) · [下载 SHA256SUMS](https://cnb.cool/xiaomamua/wisdom-lib/-/releases/download/v1.2.1/SHA256SUMS) · [v1.2.1 发行说明](https://github.com/xiaomamua/wisdom-lib/releases/tag/v1.2.1)
 
 > 安装前请备份重要资料，并核对来源和完整文件的 SHA-256。macOS 包为本机签名，尚未经过 Apple 公证。Windows 安装程序尚无发布者签名。
 
@@ -108,11 +108,9 @@ Windows 可在安装向导点「浏览」选择位置，升级默认沿用上次
 
 ## 本版更新
 
-- 在素材详情里直接播放本地视频和音频、阅读图文与收藏的网页内容。只有链接时可查看已保存的网址和备注。
-- 批量添加图片、视频和音频时，缩略图和浏览位置更稳定。Mac 上成批导入小文件更快。
-- 可粘贴小红书等平台的分享文案和链接，保存 AI 对话要点，按类型、时间和排期状态查找素材。
-- 从素材或项目进入运营日历，在月视图和周视图里调整日期、平台和发布进度。
-- 修复超大会话文件阻断归集、提醒无法消除的问题。遇到超长记录会提示跳过数量，其他会话继续归集。
-- 简化浏览器扩展准备和配对流程，保留浏览器要求的确认步骤。
+- 右键收藏网页图文、摘录、图片和链接。列表只保存入口，评论和推荐不再混入新收藏的正文。
+- 网页图文可按原句搜索。搜索后点开卡片，方向键、空格、Esc 和全局搜索快捷键恢复正常。
+- 登记和更正作品时会检查链接格式，避免无效地址写入发布记录和日历。
+- 浏览器扩展已更换签名，原 CRX 用户请重新安装扩展并与素材库配对。
 
 本仓库提供应用下载、说明、签名更新信息和静态页面。发行标签归档只包含发布说明与校验值。截图来自隔离测试库，照片使用 [Unsplash 样片](https://unsplash.com/license)。应用首次打开不会写入演示数据。
